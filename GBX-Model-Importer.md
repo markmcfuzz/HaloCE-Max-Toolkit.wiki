@@ -13,3 +13,6 @@
 - Improved import speed.
 - Support models with multi-regions (different regions assigned to different faces of the same sealed-object)
 - Automatically apply textures (from your *data* folder) according to the shader, if you don't have any textures in that path, a checker will be assigned. Supports `.tif` / `.png`
+
+https://github.com/user-attachments/assets/48c7e9f3-880e-4dc2-bce2-d8ed7a888a99
+
