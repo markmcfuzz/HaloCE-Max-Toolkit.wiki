@@ -1,4 +1,4 @@
-# Welcome to the HaloCE-Max-Toolkit wiki!
+
 
 
 Welcome to the HaloCE Max Toolkit wiki, a suite of tools for 3ds Max designed for importing, visualizing, and working with Halo CE engine data. \
