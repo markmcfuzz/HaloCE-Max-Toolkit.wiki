@@ -1,5 +1,3 @@
-# Model Collision Geometry Importer
-
 >The previous version relied on a lot Python modules, and what it actually did was convert the collision to **gbxmodel** and silently re-import it. That functionality was taken from Mozzarilla. \
 But now the collision tag is readed, parsed, and imported directly into 3ds Max with several cool features.
 
