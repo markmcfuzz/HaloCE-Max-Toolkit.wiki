@@ -1,4 +1,4 @@
-# GBX/Model Importer
+
 ### New code
 > We had been using Adam Papamarcos's GBXmodel importer for almost the entire history of modding.
 > Now the code has been written from scratch for a more direct pipeline; just find your file and you're good to go!
