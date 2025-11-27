@@ -3,12 +3,25 @@ This page provides an overview of the Import tag tools for 3ds Max. More tools w
 **Content:**
 - [GBX/Model Importer](#gbxmodel-importer)
     - [Features](#features)
+        - [Accurate Geometry](#1-accurate-geometry)
+        - [Accurate Vertex Weights](#2-accurate-vertex-weights)
+        - [Accurate UV´s](#3-accurate-uvs)
+        - [Nodes Conversion](#4-nodes-conversion)
+        - [Import All Objects](#5-import-all-objects)
+        - [Material Assignment](#6-material-assignment)
+        - [Automatic Texture Assignment](#7-automatic-texture-assignment)
+        - [Additional Improvements](#8-additional-improvements)
     - [How to Use](#how-to-use)
     - [Demo](#demo)
 - [Collision Importer](#collision-importer)
     - [Features](#features-1)
+        - [Accurate Geometry](#1-accurate-geometry-1)
+        - [Material Assigment](#2-material-assignment)
+        - [Additional Improvements](#3-additional-improvements)
 - [Physics Importer](#physics-importer)
     - [Features](#features-2)
+        - [Accurate Mass Points](#1-accurate-mass-points)
+        - [Custom Attributes Panel](#2-Custom-attributes-panel)
 
 <br>
 
