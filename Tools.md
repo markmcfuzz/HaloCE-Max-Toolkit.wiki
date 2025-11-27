@@ -183,7 +183,7 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
     - `pelican.gbxmodel`
     - `pelican.physics` <br><br><br>
 
-  <img alt="pelican_physics" src="https://github.com/user-attachments/assets/3752f212-38fb-4cee-a6ec-0fb834df04f9" />
+  <img width="700" height="469" alt="pelican_physics" src="https://github.com/user-attachments/assets/3752f212-38fb-4cee-a6ec-0fb834df04f9" />
   </details>
 
 ### 2. Custom Attributes Panel 
