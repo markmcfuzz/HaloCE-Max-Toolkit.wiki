@@ -13,6 +13,15 @@ This page provides an overview of the Import tag tools for 3ds Max. More tools w
         - [Additional Improvements](#8-additional-improvements)
     - [How to Use](#how-to-use)
     - [Demo](#demo)
+- [Collision Importer](#collision-importer)
+    - [Features](#features-1)
+        - [Accurate Geometry](#1-accurate-geometry-1)
+        - [Material Assigment](#2-material-assignment)
+        - [Additional Improvements](#3-additional-improvements)
+- [Physics Importer](#physics-importer)
+    - [Features](#features-2)
+    - [Accurate Mass Points](#1-accurate-mass-points)
+    - [Custom Attributes Panel](#2-Custom-attributes-panel)
 
 <br>
 
@@ -120,6 +129,14 @@ The Model Collision Geometry Importer is a tool for 3ds Max that allows users to
 >The previous version relied on a lot Python modules, and what it actually did was convert the collision to **gbxmodel** and silently re-import it. That functionality was taken from Mozzarilla. \
 But now the collision tag is readed, parsed, and imported directly into 3ds Max with several cool features.
 
+<br>
+
+<p align="left">
+<img width="200" height="200" alt="collision" src="https://github.com/user-attachments/assets/80ee1341-ecf5-4c30-becd-4112433b180d" />
+</p>
+
+<br>
+
 ## Features
 ### 1. Accurate geometry.
 - Renames imported objects as `@ + regionName + permutationName` + `nodeName`.
@@ -133,6 +150,7 @@ But now the collision tag is readed, parsed, and imported directly into 3ds Max 
 - Imports Halo CE material symbols if the geometry has flags such as  `% = two-side` `! = invisible` `^ = climbable` `breakable`
     - Example: 
         - If a geometry piece is marked as `two-sided` in the collision tag, the importer will assign a material the simbol to corresponds to that property: `floor_grate%`
+
 ### 3. Additional improvements.
 - Imports pathfinding spheres in their correct positions, radius and linked to their respective nodes.
 
@@ -152,11 +170,33 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
 <br>
 
 ## Features
-### 1. Automatic Node Linking 
-- Links mass points to `frame` `b_` and `bip01` nodes if existing in the scene.
-### 2. Orientation 
+### 1. Accurate Mass Points
+- Create spheres for each mass point readed in the correct positions.
 - Uses **forward/up** vectors from physics data for proper mass points rotation.
-### 3. Custom Attributes Panel 
-- Complete mass point data display in Modify panel including `name`, `node index`, `linked node`, `powered mass point reference`, `mass/density` values, and `friction properties`.
-### 4. Color-Coded Spheres 
+- Links spheres to `frame` `b_` and `bip01` nodes if existing in the scene. 
+  - if not detected nodes in the scene, it will also import the mass points in their respective positions and rotations.
 - Visual distinction by friction type: `Orange = Point`, `Cyan = Forward`, `Magenta = Left` , `Green = Up`
+
+  <details> <summary>Physics</summary>
+  
+  - Imported tags:
+    - `pelican.gbxmodel`
+    - `pelican.physics` <br><br><br>
+
+  <img width="700" height="469" alt="pelican_physics" src="https://github.com/user-attachments/assets/3752f212-38fb-4cee-a6ec-0fb834df04f9" />
+  </details>
+
+### 2. Custom Attributes Panel 
+- Complete mass point data display in Modify panel including `name`, `node index`, `linked node`, `powered mass point reference`, `mass/density` values, and `friction properties`.
+
+  <details> <summary>Modify Panel</summary>
+  
+  - Custom Attributes: <br><br>
+
+  <img width="206" height="593" alt="modify_panel" src="https://github.com/user-attachments/assets/de22d368-2e0b-4d22-aec5-94583bb93f9a" />
+  </details>
+
+
+
+
+
