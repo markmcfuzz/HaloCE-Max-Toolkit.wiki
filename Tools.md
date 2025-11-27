@@ -45,7 +45,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 - Support for multiple levels of detail **(LODs)** within a single model.
 - Support models with multi-regions (different regions assigned to different faces of the same sealed-object)<br><br>
   <details> <summary>3d Model</summary>
-  <img alt="cyborg_2" src="https://github.com/user-attachments/assets/e9f3577c-f9e1-48ad-a539-1ac816e8d73f" />
+  <img width="700" height="700" alt="cyborg_2" src="https://github.com/user-attachments/assets/e9f3577c-f9e1-48ad-a539-1ac816e8d73f" />
   </details>
 
 ### 2. Accurate vertex weights.
@@ -68,7 +68,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   <details> <summary>UV Mapping</summary>
 
   - `assault_rifle` from [Geometry Definition Department](https://x.com/GeoDefDep) <br><br>
-  <img alt="uvs_ar" src="https://github.com/user-attachments/assets/7572321c-a0cb-4095-a818-9c43c7d3c199" />
+  <img width="900" height="900" alt="uvs_ar" src="https://github.com/user-attachments/assets/7572321c-a0cb-4095-a818-9c43c7d3c199" />
   </details>
 
 ### 4. Nodes conversion.
