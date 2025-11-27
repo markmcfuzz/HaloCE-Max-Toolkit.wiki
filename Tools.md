@@ -113,7 +113,7 @@ https://github.com/user-attachments/assets/48c7e9f3-880e-4dc2-bce2-d8ed7a888a99
 
 <br><br>
 
-# Model Collision Geometry Importer
+# Collision Importer
 
 The Model Collision Geometry Importer is a tool for 3ds Max that allows users to import collision geometry from Halo CE directly into their 3D scenes. This tool is designed to help Halo CE modders visualize and work with collision data within 3ds Max.
 
