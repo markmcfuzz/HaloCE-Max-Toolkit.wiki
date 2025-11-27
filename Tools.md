@@ -52,7 +52,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 - Properly assign vertex weights to bones for accurate skinning and animation.
   
   <details> <summary>Skinning</summary>
-  <img width="1100" height="550" alt="vertex_weight" src="https://github.com/user-attachments/assets/7288d1a8-af5b-49cb-a9c3-f9aab0746cc3" />
+  <img width="1100" height="542" alt="vertex_weight" src="https://github.com/user-attachments/assets/7288d1a8-af5b-49cb-a9c3-f9aab0746cc3" />
   </details>
 
   <details> <summary>Animation</summary>
