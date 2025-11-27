@@ -132,14 +132,14 @@ But now the collision tag is readed, parsed, and imported directly into 3ds Max 
 <br>
 
 <p align="left">
-<img width="200" height="200" alt="collision" src="https://github.com/user-attachments/assets/80ee1341-ecf5-4c30-becd-4112433b180d" />
+<img width="200" height="200" alt="collision" src="https://github.com/user-attachments/assets/44fb8513-8f95-430e-a77b-3358ac1e4385" />
 </p>
 
 <br>
 
 ## Features
 ### 1. Accurate geometry.
-- Renames imported objects as `@ + regionName + permutationName` + `nodeName`.
+- Renames imported objects as `@ + regionName` + `permutationName` + `nodeName`
 - Links each geometry piece to its respective node.
 - Removes smoothing groups.
 
