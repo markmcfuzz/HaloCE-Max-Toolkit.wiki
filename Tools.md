@@ -111,7 +111,7 @@ https://github.com/user-attachments/assets/48c7e9f3-880e-4dc2-bce2-d8ed7a888a99
 
 ***
 
-<br><br>
+<br>
 
 # Collision Importer
 
@@ -135,3 +135,28 @@ But now the collision tag is readed, parsed, and imported directly into 3ds Max 
         - If a geometry piece is marked as `two-sided` in the collision tag, the importer will assign a material the simbol to corresponds to that property: `floor_grate%`
 ### 3. Additional improvements.
 - Imports pathfinding spheres in their correct positions, radius and linked to their respective nodes.
+
+***
+<br>
+
+# Physics Importer
+
+The Physics Importer is a tool for 3ds Max that allows users to import physics data from Halo CE directly into their 3D scenes. This tool is designed to help Halo CE modders visualize and work with physics data within 3ds Max.
+
+<br>
+
+<p align="left">
+<img width="200" height="200" alt="physics" src="https://github.com/user-attachments/assets/667362ad-bb4c-44f7-831e-3f36fe89f013" />
+</p>
+
+<br>
+
+## Features
+### 1. Automatic Node Linking 
+- Links mass points to `frame` `b_` and `bip01` nodes if existing in the scene.
+### 2. Orientation 
+- Uses **forward/up** vectors from physics data for proper mass points rotation.
+### 3. Custom Attributes Panel 
+- Complete mass point data display in Modify panel including `name`, `node index`, `linked node`, `powered mass point reference`, `mass/density` values, and `friction properties`.
+### 4. Color-Coded Spheres 
+- Visual distinction by friction type: `Orange = Point`, `Cyan = Forward`, `Magenta = Left` , `Green = Up`
