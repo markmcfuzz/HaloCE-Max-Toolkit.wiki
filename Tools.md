@@ -45,7 +45,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 - Support for multiple levels of detail **(LODs)** within a single model.
 - Support models with multi-regions (different regions assigned to different faces of the same sealed-object)<br><br>
   <details> <summary>3d Model</summary>
-  <img width="700" height="700" alt="cyborg_2" src="https://github.com/user-attachments/assets/e9f3577c-f9e1-48ad-a539-1ac816e8d73f" />
+  <img alt="cyborg_2" src="https://github.com/user-attachments/assets/e9f3577c-f9e1-48ad-a539-1ac816e8d73f" />
   </details>
 
 ### 2. Accurate vertex weights.
@@ -60,7 +60,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   - cyborg.model_animations
       - `stand unarmed move-front.JMA` <br><br>
 
-  <img width="480" height="480" alt="wal_cycle" src="https://github.com/user-attachments/assets/5f91ddc4-7b84-4539-9516-f34abbf1fdbb" />
+  <img alt="wal_cycle" src="https://github.com/user-attachments/assets/5f91ddc4-7b84-4539-9516-f34abbf1fdbb" />
   </details>
 
 ### 3. Accurate UV's.
@@ -68,7 +68,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   <details> <summary>UV Mapping</summary>
 
   - `assault_rifle` from [Geometry Definition Department](https://x.com/GeoDefDep) <br><br>
-  <img width="900" height="900" alt="uvs_ar" src="https://github.com/user-attachments/assets/7572321c-a0cb-4095-a818-9c43c7d3c199" />
+  <img alt="uvs_ar" src="https://github.com/user-attachments/assets/7572321c-a0cb-4095-a818-9c43c7d3c199" />
   </details>
 
 ### 4. Nodes conversion.
@@ -90,7 +90,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   <details> <summary>Textures</summary>
 
   - `assault_rifle` from [Geometry Definition Department](https://x.com/GeoDefDep) <br><br>
-  <img width="800" height="359" alt="uvs_ar" src="https://github.com/user-attachments/assets/dc039967-61e6-4c60-8190-7bc8ac4b3c5f" />
+  <img alt="uvs_ar" src="https://github.com/user-attachments/assets/dc039967-61e6-4c60-8190-7bc8ac4b3c5f" />
   </details>
 
 ### 8. Additional improvements.
@@ -183,7 +183,7 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
     - `pelican.gbxmodel`
     - `pelican.physics` <br><br><br>
 
-  <img width="700" height="469" alt="pelican_physics" src="https://github.com/user-attachments/assets/3752f212-38fb-4cee-a6ec-0fb834df04f9" />
+  <img alt="pelican_physics" src="https://github.com/user-attachments/assets/3752f212-38fb-4cee-a6ec-0fb834df04f9" />
   </details>
 
 ### 2. Custom Attributes Panel 
@@ -193,7 +193,7 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
   
   - Custom Attributes: <br><br>
 
-  <img width="206" height="593" alt="modify_panel" src="https://github.com/user-attachments/assets/de22d368-2e0b-4d22-aec5-94583bb93f9a" />
+  <img alt="modify_panel" src="https://github.com/user-attachments/assets/de22d368-2e0b-4d22-aec5-94583bb93f9a" />
   </details>
 
 
