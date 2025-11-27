@@ -3,9 +3,18 @@ This page provides an overview of the Import tag tools for 3ds Max. More tools w
 **Content:**
 - [GBX/Model Importer](#gbxmodel-importer)
     - [Features](#features)
-    - [Q&A](#qa)
+        - [Accurate Geometry](#1-accurate-geometry)
+        - [Accurate Vertex Weights](#2-accurate-vertex-weights)
+        - [Accurate UV´s](#3-accurate-uvs)
+        - [Nodes Conversion](#4-nodes-conversion)
+        - [Import All Objects](#5-import-all-objects)
+        - [Material Assignment](#6-material-assignment)
+        - [Automatic Texture Assignment](#7-automatic-texture-assignment)
+        - [Additional Improvements](#8-additional-improvements)
+    - [How to Use](#how-to-use)
+    - [Demo](#demo)
 
-<br><br>
+<br>
 
 # GBX/Model Importer
 The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE GBX/Model files directly into their 3D scenes. This tool is designed to facilitate the workflow of Halo CE modders by providing an efficient way to visualize and manipulate game assets within 3ds Max.
@@ -18,7 +27,10 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 <img width="200" height="200" alt="gbx" src="https://github.com/user-attachments/assets/e712222a-3616-49c6-b001-f1dab9a2f537" />
 </p>
 
+<br>
+
 ## Features
+
 ### 1. Accurate geometry.
 - Read the compressed vertex data from the **GBX/Model** file and decompress it to reconstruct the original geometry.
 - Support for multiple levels of detail **(LODs)** within a single model.
@@ -52,7 +64,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 
 ### 4. Nodes conversion.
 - Convert to **bones** the nodes with the name `bip01`
-- Convert to **spheres** the nodes with names `b_`, or `frame`
+- Convert to **spheres** the nodes with names `b_` or `frame`
 ### 5. Import all objects.
 - Renames objects as `regionName` + `permutationName` + `levelLOD`
 - Links each geometry to the first node.
@@ -72,15 +84,14 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   <img width="800" height="359" alt="uvs_ar" src="https://github.com/user-attachments/assets/dc039967-61e6-4c60-8190-7bc8ac4b3c5f" />
   </details>
 
-
-
-
 ### 8. Additional improvements.
 - Asigns a different layer for each type objects in scene.
     - Geometry objects are placed in the ***Geometry Model*** layer.
     - Materials appear in the **Markers** layer.
     - Nodes/Bones appear in the **Nodes** layer.
 - Improved import speed.
+
+<br>
 
 ## How to Use
 
@@ -92,5 +103,35 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
     - Assign materials.
     - Search and apply textures automatically.
 
-## Demo Video
+<br>
+
+## Demo
 https://github.com/user-attachments/assets/48c7e9f3-880e-4dc2-bce2-d8ed7a888a99
+
+
+***
+
+<br><br>
+
+# Model Collision Geometry Importer
+
+The Model Collision Geometry Importer is a tool for 3ds Max that allows users to import collision geometry from Halo CE directly into their 3D scenes. This tool is designed to help Halo CE modders visualize and work with collision data within 3ds Max.
+
+>The previous version relied on a lot Python modules, and what it actually did was convert the collision to **gbxmodel** and silently re-import it. That functionality was taken from Mozzarilla. \
+But now the collision tag is readed, parsed, and imported directly into 3ds Max with several cool features.
+
+## Features
+### 1. Accurate geometry.
+- Renames imported objects as `@ + regionName + permutationName` + `nodeName`.
+- Links each geometry piece to its respective node.
+- Removes smoothing groups.
+
+### 2. Material assignment.
+- Creates a Multi/Sub-Object material using only the materials actually used.
+- Materials are serialized by color and with their corresponding names.
+- Adds the material type to the Multi/Sub-Object material name like `metal_thick` `wood` `cyborg_armor` etc.
+- Imports Halo CE material symbols if the geometry has flags such as  `% = two-side` `! = invisible` `^ = climbable` `breakable`
+    - Example: 
+        - If a geometry piece is marked as `two-sided` in the collision tag, the importer will assign a material the simbol to corresponds to that property: `floor_grate%`
+### 3. Additional improvements.
+- Imports pathfinding spheres in their correct positions, radius and linked to their respective nodes.
