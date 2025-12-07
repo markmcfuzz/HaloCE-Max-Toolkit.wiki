@@ -1,5 +1,5 @@
 # JMS Exporter
-### New code
+
 > After many modified versions of Adam Papamarcos' JMS Exporter that we have been using for many years, I have now done a complete rewrite from scratch with significant performance and stability improvements.
 
 ## Features
