@@ -31,4 +31,10 @@
 
 ### 5. New Regions Workflow
 - Supports **Named Selection Sets** for region assignment.
+  <details> <summary>Regions Workflow</summary>
+  <br>
+
+  https://github.com/user-attachments/assets/80fc2d90-c03f-4fdf-b5cf-eddaacb1f3bd
+  </details>
+
 - Traditional face-based region selection remains fully compatible.
