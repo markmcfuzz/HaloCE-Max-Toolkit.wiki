@@ -1,26 +1,77 @@
 # JMS Exporter
+Jointed Model Skeleton (JMS) is text-based intermediate geometry file format used when importing levels and other models into Halo's tag formats. The file contains information such as vertices, normals, material names, UV coordinates, markers coordinates and rigging.
 
 > After many modified versions of Adam Papamarcos' JMS Exporter that we have been using for many years, I have now done a complete rewrite from scratch with significant performance and stability improvements.
+
+<br>
+
+<p align="left">
+<img width="200" height="200" alt="jms_file" src="https://github.com/user-attachments/assets/55c6bf50-468e-49c5-86bb-9c7d479f70c5" />
+</p>
 
 ## Features
 
 ### 1. Accurate Export Data
-- Geometry  
-- Normals based on smoothing groups  
-- Vertex weights  
-- UV coordinates  
-- Node hierarchy  
-- Node positions and rotations  
-- Marker positions and rotations  
-- Regions  
-- Materials  
+- Geometry (vertex information)
+- Normals based on smoothing groups
+- Vertex weights
+- UV coordinates
+- Node hierarchy
+- Node positions and rotations
+  - Valid prefixes: `b`, `b_`, `bip01`, `bone`, `frame`
+- Marker positions and rotations
+  - Valid prefixes: 
+    - Standard Markers: `#`
+    - Pathfinding spheres and mass point physics: `+`
+- Regions
+- Material names
 
 ### 2. Validations
 - Detailed error reporting for common export issues.
+- Multiple validation errors in the same text box.
+  <details> <summary>Validation 1: Check for just one valid root node.</summary>
+  <br>
+
+  <img width="501" height="276" alt="image" src="https://github.com/user-attachments/assets/e0a6cd95-caad-444a-a111-870af8f174f8" /><br>
+  <img width="320" height="172" alt="image" src="https://github.com/user-attachments/assets/e1de22f7-93c8-445d-99cb-e5b1b6962959" />
+  </details>
+
+  <details> <summary>Validation 2: Check for geometry linked to markers.</summary>
+  <br>
+
+  <img width="439" height="198" alt="image" src="https://github.com/user-attachments/assets/8aff2f53-0201-4d64-9d39-1f4cabbc66c4" />
+  </details>
+
+  <details> <summary>Validation 3: Check for geometry without materials.</summary>
+  <br>
+
+  <img width="321" height="225" alt="image" src="https://github.com/user-attachments/assets/409df4e1-4720-4a9b-86db-eb26dd0bd637" />
+  </details>
+
+  <details> <summary>Validation 4: Check for invalid material IDs in multi-sub-object materials.</summary>
+  <br>
+  
+  <img width="405" height="198" alt="image" src="https://github.com/user-attachments/assets/ce84759d-03b2-455e-9496-02afe22482de" />
+  </details>
+  
+  <details> <summary>Validation 5: Check for markers linked to nodes without geometry.</summary>
+  <br>
+  
+  <img width="496" height="213" alt="image" src="https://github.com/user-attachments/assets/7425c7bb-63d0-4f86-b775-9c5036208c13" />
+  </details>
+
+  <details> <summary>Validation 6: Check for visible geometry linked to valid nodes.</summary>
+  <br>
+  
+  <img width="500" height="185" alt="image" src="https://github.com/user-attachments/assets/d208d9e0-5517-4257-ae90-bcc74be896cd" />
+  </details>
 
 ### 3. Object Types
 - Supports exporting directly from **Editable Poly** objects - no manual conversion to **Editable Mesh** required.
   - Even collision geometry and structure BSP exports avoid _open-edge_ errors.
+  - `CAT Object`
+  - `Marker Helper-based`
+    - _Markers based on spheres are still supported._
 
 ### 4. Optimizations
 - Batched file writing for improved export speeds.
@@ -68,4 +119,4 @@ JMS file written successfully
   https://github.com/user-attachments/assets/80fc2d90-c03f-4fdf-b5cf-eddaacb1f3bd
   </details>
 
-- Traditional face-based region selection remains fully compatible.
+- Partially support for selected face region aka multi-region on single sealed models. It only works on models that are linked to a single node. It does not work on models with a Skin modifier and will not be supported.
