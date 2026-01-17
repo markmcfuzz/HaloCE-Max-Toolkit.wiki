@@ -3,32 +3,19 @@ This page provides an overview of the Import tag tools for 3ds Max. More tools w
 **Content:**
 - [GBX/Model Importer](#gbxmodel-importer)
     - [Features](#features)
-        - [Accurate Geometry](#1-accurate-geometry)
-        - [Accurate Vertex Weights](#2-accurate-vertex-weights)
-        - [Accurate UV´s](#3-accurate-uvs)
-        - [Nodes Conversion](#4-nodes-conversion)
-        - [Import All Objects](#5-import-all-objects)
-        - [Material Assignment](#6-material-assignment)
-        - [Automatic Texture Assignment](#7-automatic-texture-assignment)
-        - [Additional Improvements](#8-additional-improvements)
     - [How to Use](#how-to-use)
     - [Demo](#demo)
 - [Collision Importer](#collision-importer)
     - [Features](#features-1)
-        - [Accurate Geometry](#1-accurate-geometry-1)
-        - [Material Assigment](#2-material-assignment)
-        - [Additional Improvements](#3-additional-improvements)
 - [Physics Importer](#physics-importer)
     - [Features](#features-2)
-        - [Accurate Mass Points](#1-accurate-mass-points)
-        - [Custom Attributes Panel](#2-Custom-attributes-panel)
 
 <br>
 
 # GBX/Model Importer
 The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE GBX/Model files directly into their 3D scenes. This tool is designed to facilitate the workflow of Halo CE modders by providing an efficient way to visualize and manipulate game assets within 3ds Max.
 
->_We had been using Adam Papamarcos's GBXmodel importer for almost the entire history of modding. Now the code has been written from scratch for a more direct pipeline; just find your file and you're good to go!_
+>_We had been using Adam Papamarcos's GBXmodel importer for almost the entire history of modding. Now the code has been written from scratch for a more direct pipeline; just locate your file, open it and you're good to go!_
 
 <br>
 
@@ -43,7 +30,8 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 ### 1. Accurate geometry.
 - Read the compressed vertex data from the **GBX/Model** file and decompress it to reconstruct the original geometry.
 - Support for multiple levels of detail **(LODs)** within a single model.
-- Support models with multi-regions (different regions assigned to different faces of the same sealed-object)<br><br>
+- Partially support models with multi-regions (different regions assigned to different faces of the same sealed-object).<br>
+_Note: This only will works with models linked into a single node, **NOT** with skinned models._<br><br>
   <details> <summary>3d Model</summary>
   <img width="700" height="700" alt="cyborg_2" src="https://github.com/user-attachments/assets/e9f3577c-f9e1-48ad-a539-1ac816e8d73f" />
   </details>
@@ -71,14 +59,22 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
   <img width="900" height="900" alt="uvs_ar" src="https://github.com/user-attachments/assets/7572321c-a0cb-4095-a818-9c43c7d3c199" />
   </details>
 
-### 4. Nodes conversion.
-- Convert to **bones** the nodes with the name `bip01`
-- Convert to **spheres** the nodes with names `b_` or `frame`
-### 5. Import all objects.
-- Renames objects as `regionName` + `permutationName` + `levelLOD`
+### 4. Accurate Bones and Markers.
+- Import in the correct position/rotation and hierarchy all bones and marker objects.
+
+### 5. Objects and Regions.
+- Renames imported geometries using the convention `regionName` + `permutationName` + `levelLOD` <br> _Example:_ `cyborg __base superhigh`
 - Links each geometry to the first node.
+- Creates regions using `Named Selection Sets` and assigns objects to their corresponding region.
+  <details> <summary>Regions</summary>
+
+  - `Named Selection Sets` <br><br>
+  <img width="416" height="276" alt="image" src="https://github.com/user-attachments/assets/f7ef1ba6-2542-4000-9852-b6d65fa8db3d" />
+  </details>
+
 ### 6. Material assignment.
-- Creates a Multi/Sub-Object material using only the materials actually used and with the proper shaders names.
+- Creates a Multi/Sub-Object material using only the materials actually used by the model and with the proper shaders names. (Old bluestreak script creates a Multi/Sub-Object with 10 materials by default).
+
 ### 7. Automatic texture assignment.
 - Automatically applies textures based on the bitmap's path defined in the shader.
     - The tool looks for the textures inside your project's [**data**](https://c20.reclaimers.net/general/mod-tools/#files-overview) folder.
@@ -99,6 +95,13 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
     - Materials appear in the **Markers** layer.
     - Nodes/Bones appear in the **Nodes** layer.
 - Improved import speed.
+- Convert into **bones** the nodes with the prefix:
+  - `b`
+  - `b_`
+  - `bone`
+  - `frame`
+  - `bip01`
+- Convert into unique **helpers** the markers with prefix `#` symbol.
 
 <br>
 
@@ -107,7 +110,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 1. Go to **Halo CE Toolkit → Import → GBXModel Tag**.
 2. Select a `.gbxmodel` file.
 3. The importer will:
-    - Create nodes and markers and materials.
+    - Create nodes, markers and materials.
     - Rebuild geometry from regions.
     - Assign materials.
     - Search and apply textures automatically.
@@ -115,8 +118,7 @@ The GBX/Model Importer is a tool for 3ds Max that allows users to import Halo CE
 <br>
 
 ## Demo
-https://github.com/user-attachments/assets/48c7e9f3-880e-4dc2-bce2-d8ed7a888a99
-
+https://github.com/user-attachments/assets/7fcea31b-6c63-4705-a10c-544d554c78de
 
 ***
 
