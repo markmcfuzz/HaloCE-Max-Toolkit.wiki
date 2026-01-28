@@ -77,11 +77,16 @@ _Note: This only will works with models linked into a single node, **NOT** with 
 
 ### 7. Automatic texture assignment.
 - Automatically applies textures based on the bitmap's path defined in the shader.
+    - Shaders supported: 
+      - `shader_model` 
+      - `shader_transparent_chicago` 
+      - `shader_transparent_chicago_extended`
+      - `shader_transparent_glass`
     - The tool looks for the textures inside your project's [**data**](https://c20.reclaimers.net/general/mod-tools/#files-overview) folder.
     - If the required textures are missing, a checker pattern will be assigned as a placeholder.
-        - Currently supports `.tif` and `.png` formats.
+        - Currently supports `.tif`, `.png`, `.dds` and `.tga` formats.
   - Example: 
-    - If the shader references `tags\bitmaps\mytexture`, the tool will search for `data\bitmaps\mytexture.tif/png` in your project directory.<br><br>
+    - If the shader references `tags\bitmaps\mytexture`, the tool will search for `data\bitmaps\mytexture.tif/png/dds/tga` in your project directory.<br><br>
   
   <details> <summary>Textures</summary>
 
