@@ -34,7 +34,7 @@ This alone saves a significant amount of time.
 > The Toolkit is not complete yet. I hope to finish it sometime in 2026, but there are no guarantees.
 
 - _Mark_
-***
+<br>
 
 ## Project Objective
 
@@ -43,7 +43,7 @@ This alone saves a significant amount of time.
 > - Provide a set of tools that simplify common tasks such as importing/exporting tags and source files with high performance and reliability.
 >
 > - Saving time and effort for modders by automating repetitive tasks and providing easy access to essential functions directly within 3ds Max.
-***
+<br>
 
 ## Index:
 - [Export Tools](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Export-Tools)
@@ -53,6 +53,7 @@ This alone saves a significant amount of time.
     - [Collision Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#collision-importer)
     - [Physics Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#physics-importer)
 - [Advanced Users](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Advanced-Users)
+<br>
 
 ## Development Roadmap
 
@@ -71,12 +72,10 @@ This alone saves a significant amount of time.
 - Export
   - [x] Jointed Model Skeleton (JMS)
   - [x] Jointed Model Animation (JMA)
-***
 
 ### In Progress
 - [ ] Import (JMS)
 - [ ] Shader Read Modules
-***
 
 ### Planned
 - [ ] CE Shader to Max Material
