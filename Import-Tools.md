@@ -270,7 +270,12 @@ Materials will be assigned a checker texture by default.
   - Each triangle in the JMS file can have an associated smoothing group value, which is an integer representing the smoothing group to which that triangle belongs. (this value is a bit flag)
   - The exporter retrieves the smoothing group information from the mesh faces in 3ds Max and includes it in the JMS file.
 
-- **JMS**
+<details> <summary>Example Files</summary>
+
+- **Sample Extended Metadata in `.JMS` File**
+
+[jms_extended_example.JMS.txt](https://github.com/user-attachments/files/24978847/jms_structure_extended_example.JMS.txt)
+
   ```
   1
   0
@@ -285,6 +290,43 @@ Materials will be assigned a checker texture by default.
   1
   1
   ```
+- **Sample Extended Metadata in `.json` File**
+
+[jms_structure_extended.json](https://github.com/user-attachments/files/24978713/jms_structure_extended.json)
+
+[jms_extended_example.json](https://github.com/user-attachments/files/24978844/jms_structure_extended_example.json)
+
+  ```json
+      "triangles": {
+      "count": 1,
+      "items": [
+          {
+              "face_region_index": 0,
+              "face_shader_index": 0,
+              "vertex_indices": {
+                  "v0": 0,
+                  "v1": 1,
+                  "v2": 2
+              }
+          }
+      ]
+  },
+  "shader_bitmap_paths": {
+      "items": [
+          {
+              "shader_name": "shader_hull",
+              "bitmap_path": "absolute\\bitmap\\path"
+          }
+      ]
+  },
+  "smoothing_groups": {
+      "triangle_count": 1,
+      "items": [
+          1
+      ]
+  }
+  ```
+  </details>
 
 ### 3. Fast Processing
 - **Read and Import**
