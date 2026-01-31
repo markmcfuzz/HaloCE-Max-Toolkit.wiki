@@ -2,7 +2,21 @@
 
 Welcome to the Halo CE Max Toolkit Wiki, a suite of tools for 3ds Max designed for importing, visualizing, and working with Halo CE engine data. \
 Here you'll find detailed documentation on each tool, its functions, and how to use them within your Halo CE content creation workflow.
+<br>
 
+## Index:
+### 1. [History](#history)
+### 2. [Development RoadMap](#development-roadmap-1)
+### 3. [Export Tools](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Export-Tools)
+- [JMS Exporter](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Export-Tools#jms-exporter)
+### 4. [Import Tools](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools)
+- [GBX/Model Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#gbxmodel-importer)
+- [Collision Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#collision-importer)
+- [Physics Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#physics-importer)
+- [JMS Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#jms-importer)
+### 5. [Advanced Users](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Advanced-Users)
+<br><br>
+---
 <br>
 <p align="center">
   <img width="512" height="512" alt="hcemtk" src="https://github.com/user-attachments/assets/89d87dd5-e73d-42ff-b87b-804a7fc2fd06" />
@@ -47,22 +61,21 @@ This alone saves a significant amount of time.
 > - Saving time and effort for modders by automating repetitive tasks and providing easy access to essential functions directly within 3ds Max.
 <br>
 
-## Index:
-- [Export Tools](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Export-Tools)
-    - [JMS Exporter](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Export-Tools#jms-exporter)
-- [Import Tools](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools)
-    - [GBX/Model Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#gbxmodel-importer)
-    - [Collision Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#collision-importer)
-    - [Physics Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#physics-importer)
-    - [JMS Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#jms-importer)
-- [Advanced Users](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Advanced-Users)
-<br>
-
 ## Development Roadmap
 
 ### Tag Files
 - Import
   - [x] GBX/Model
+    - [x] Shader Read Modules
+      - [x] `shader_model`
+      - [x] `shader_transparent_chicago`
+      - [x] `shader_transparent_chicago_extended`
+      - [x] `shader_transparent_generic`
+      - [x] `shader_transparent_glass`
+      - [x] `shader_transparent_meter`
+      - [x] `shader_transparent_water`
+      - [ ] `shader_transparent_plasma`
+      - [ ] `shader_environment`
   - [x] Model Collision Geometry
   - [x] Physics
   - [x] Camera Track
@@ -94,12 +107,9 @@ This alone saves a significant amount of time.
 - Export
   - [x] Jointed Model Skeleton (JMS)
     - Extended Metadata
-      - [x] `Bitmaps Paths`
+      - [x] `Bitmap Paths`
       - [x] `Smoothing Groups`
   - [x] Jointed Model Animation (JMA)
-
-### In Progress
-- [ ] Shader Read Modules
 
 ### Tools Planned
 - [ ] CE Shader to Max Material
