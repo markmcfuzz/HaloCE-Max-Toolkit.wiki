@@ -271,8 +271,9 @@ Materials will be assigned a checker texture by default.
   - The exporter retrieves the smoothing group information from the mesh faces in 3ds Max and includes it in the JMS file.
 
 <details> <summary>Example Files</summary>
+<br>
 
-- **Sample Extended Metadata in `.JMS` File**
+**Extended Metadata in `.JMS` File**
 
 [jms_extended_example.JMS.txt](https://github.com/user-attachments/files/24978847/jms_structure_extended_example.JMS.txt)
 
@@ -290,7 +291,9 @@ Materials will be assigned a checker texture by default.
   1
   1
   ```
-- **Sample Extended Metadata in `.json` File**
+<br>
+
+**Extended Metadata in `.json` File**
 
 [jms_structure_extended.json](https://github.com/user-attachments/files/24978713/jms_structure_extended.json)
 
