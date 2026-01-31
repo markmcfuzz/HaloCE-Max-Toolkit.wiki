@@ -234,7 +234,7 @@ Materials will be assigned a checker texture by default.
     - Assign meshes to a `Named Selection Sets` based on their region names.
     - Assign meshes to a `Geometry Model` layer.
     - Welded vertices.
-    - Apply original smoothing groups. Only works with [Extended Metadata](#2-extended-metadata)
+    - Apply original smoothing groups. Only works with [Extended Metadata](#2-read-extended-metadata)
     - Correct bone weights and assignments for skin modifiers.
     - Linked meshes to the root node.
 - **Nodes:**
