@@ -45,7 +45,7 @@ This time, with many improvements and new tools for importing additional tag typ
 allowing the tools to be accessed natively instead of being run as standalone scripts. <br> 
 This alone saves a significant amount of time.
 >
-> Development has taken about a year and a half. It has been a challenging process, but I am happy with the results so far.
+> Development has taken about a 4 months maybe a little more. It has been a challenging process, but I am happy with the results so far.
 >
 > The Toolkit is not complete yet. I hope to finish it sometime in 2026, but there are no guarantees.
 
