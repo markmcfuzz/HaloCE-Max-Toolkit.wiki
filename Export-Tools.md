@@ -121,7 +121,7 @@ JMS file written successfully
 
 - Partially support for selected face region aka multi-region on single sealed models. It only works on models that are linked to a single node. It does not work on models with a Skin modifier and will not be supported.
 
-### 6. Extended Metadata
+### 6. Export Extended Metadata
 > Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This data can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
 
 - **Shader/Bitmap Paths**
