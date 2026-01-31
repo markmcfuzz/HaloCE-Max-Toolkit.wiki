@@ -120,3 +120,65 @@ JMS file written successfully
   </details>
 
 - Partially support for selected face region aka multi-region on single sealed models. It only works on models that are linked to a single node. It does not work on models with a Skin modifier and will not be supported.
+
+### 6. Extended Metadata
+- Support extended metadata written after the last triangle data. This includes **absolute shader bitmap paths** and **smoothing group data**.
+- This allows for a more accurate representation of 3ds Max scenes when importing and exporting JMS files.
+- The JMS Exporter now captures and writes extended metadata. 
+  - **;### SHADER/BITMAP PATHS ###**
+    - Support `Physical Material` and `Standard Material` types.
+    - Exports absolute bitmap paths for each shader.
+  - **;### SMOOTHING GROUPS ###**
+    - Exports smoothing group data for each triangle.
+
+### Example structure in a real JMS file
+- After the triangle data and a blank line, the following sections are added:
+
+### JMS
+  ```
+  1
+  0
+  0
+  0 1 2
+  
+  ;### SHADER/BITMAP PATHS ###
+  shader_hull
+  absolute\bitmap\path
+  
+  ;### SMOOTHING GROUPS ###
+  1
+  1
+  ```
+
+### json
+  ```json
+      "triangles": {
+      "count": 1,
+      "items": [
+          {
+              "face_region_index": 0,
+              "face_shader_index": 0,
+              "vertex_indices": {
+                  "v0": 0,
+                  "v1": 1,
+                  "v2": 2
+              }
+          }
+      ]
+  },
+  "shader_bitmap_paths": {
+      "items": [
+          {
+              "shader_name": "shader_hull",
+              "bitmap_path": "absolute\\bitmap\\path"
+          }
+      ]
+  },
+  "smoothing_groups": {
+      "triangle_count": 1,
+      "items": [
+          1
+      ]
+  }
+  ```
+
