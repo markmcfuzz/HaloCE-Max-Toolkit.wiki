@@ -9,6 +9,8 @@ This page provides an overview of the Import tag tools for 3ds Max. More tools w
     - [Features](#features-1)
 - [Physics Importer](#physics-importer)
     - [Features](#features-2)
+- [JMS Importer](#jms-importer)
+    - [Features](#features-3)
 
 <br>
 
@@ -206,7 +208,79 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
   <img alt="modify_panel" src="https://github.com/user-attachments/assets/de22d368-2e0b-4d22-aec5-94583bb93f9a" />
   </details>
 
+# JMS Importer
+
+> - I'm focusing on adding a `JMS Importer` with a high level of accuracy and fidelity to the original JMS files, this is only possible with [Extended Metadata](#2-extended-metadata)
+<br>
+
+> If the JMS file does not contain `Extended Metadata`, the model will be imported without smoothing groups. Since the mesh is welded, it will appear overly smooth, similar to plasticine.
+Materials will be assigned a checker texture by default.
 
 
+<br>
 
+<p align="left">
+<img width="200" height="200" alt="jms_file" src="https://github.com/user-attachments/assets/55c6bf50-468e-49c5-86bb-9c7d479f70c5" />
+</p>
+
+<br>
+
+## Features
+
+### 1. Accurate Import Data
+- **Geometry:**
+  - Build meshes by regions.
+    - Renamed meshes with the convention `regionName` + `jmsFileName` (e.g., `cyborg __base superhigh`).
+    - Assign meshes to a `Named Selection Sets` based on their region names.
+    - Assign meshes to a `Geometry Model` layer.
+    - Welded vertices.
+    - Apply original smoothing groups. Only works with [Extended Metadata](#2-extended-metadata)
+    - Correct bone weights and assignments for skin modifiers.
+    - Linked meshes to the root node.
+- **Nodes:**
+  - Hierarchy.
+  - Position/Rotation.
+  - Assign nodes to a `Nodes` layer.
+- **Markers:**
+  - Position/Rotation
+  - Assign markers to a `Markers` layer.
+  - When they contain the word `mp` in their name, markers are named with the prefix `+` used for physics mass points. Standard markers use the prefix `#`.
+- **Regions:**
+  - Create `Named Selection Sets` based on region names.
+- **Materials:**
+  - Create a Multi/Sub-Object material with only the required number of sub-materials, and rename them based on the shader names.
+- **Shader Texture Paths:** 
+  - Only works with [Extended Metadata](#2-extended-metadata)
+    - Apply absolute bitmap paths to materials.
+    - Support for multiple texture formats: `.tif`, `.png`, `.bmp`, `.tga`, and `.dds`.
+
+### 2. Extended Metadata
+> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This metadata can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
+
+- **JMS Extended Metadata**
+  - Support extended metadata readed after the last triangle data. This includes **absolute shader bitmap paths** and **smoothing group data**.
+  - This allows for a more accurate representation of 3ds Max scenes when importing and exporting JMS files.
+### JMS
+  ```
+  1
+  0
+  0
+  0 1 2
+  
+  ;### SHADER/BITMAP PATHS ###
+  shader_hull
+  absolute\bitmap\path
+  
+  ;### SMOOTHING GROUPS ###
+  1
+  1
+  ```
+
+### 3. Fast Processing
+- **Read and Import**
+  - In a model with 7215 triangles: 
+    - Import time is around `1.83 seconds` vs `7.38 seconds` with the **JMS Importer by LaikaGlove**.
+
+> - This ensures that when the JMS files are re-imported, they retain important information for accurate reconstruction of the scene.
+> - The JMS files still compiling correctly with tool/invader, meta data doesn't affect the compatibility.
 
