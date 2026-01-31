@@ -54,6 +54,7 @@ This alone saves a significant amount of time.
     - [GBX/Model Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#gbxmodel-importer)
     - [Collision Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#collision-importer)
     - [Physics Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#physics-importer)
+    - [JMS Importer](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Import-Tools#jms-importer)
 - [Advanced Users](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/wiki/Advanced-Users)
 <br>
 
