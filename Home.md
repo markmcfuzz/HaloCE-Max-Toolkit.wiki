@@ -66,7 +66,7 @@ This alone saves a significant amount of time.
 ### Tag Files
 - Import
   - [x] GBX/Model
-    - [x] Shader Read Modules
+    - [x] Read Shader Modules
       - [x] `shader_model`
       - [x] `shader_transparent_chicago`
       - [x] `shader_transparent_chicago_extended`
