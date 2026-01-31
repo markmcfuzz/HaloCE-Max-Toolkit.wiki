@@ -66,6 +66,21 @@ This alone saves a significant amount of time.
   - [x] Model Collision Geometry
   - [x] Physics
   - [x] Camera Track
+    - [ ] `Use 3ds Max Cameras`
+  - [ ] Model Animation
+  - [ ] Scenario Structure BSP
+  - [ ] Scenario
+  - [ ] Objects
+    - `weapon`
+    - `equipment`
+    - `garbage`
+    - `scenery`
+    - `biped`
+    - `vehicle`
+    - `equipment`
+    - `device machine`
+    - `sound scenery`
+    - `light fixture`
 - Export
   - [x] Camera Track
 
@@ -73,34 +88,21 @@ This alone saves a significant amount of time.
 - Import
   - [x] Jointed Model Animation (JMA)
   - [x] Import (JMS)
+    - [x] `Extended Metadata`
+    - [ ] `Support JMS from other Halo games`
+
 - Export
   - [x] Jointed Model Skeleton (JMS)
+    - Extended Metadata
+      - [x] `Bitmaps Paths`
+      - [x] `Smoothing Groups`
   - [x] Jointed Model Animation (JMA)
 
 ### In Progress
 - [ ] Shader Read Modules
 
-### Planned
+### Tools Planned
 - [ ] CE Shader to Max Material
 - [ ] FP/IK Utility
 - [ ] Character IK Utility
-
-- Tag Files
-  - Import
-    - [ ] Model Animation
-    - [ ] Scenario Structure BSP
-    - [ ] Scenario
-    - [ ] Objects
-      - `weapon`
-      - `equipment`
-      - `garbage`
-      - `scenery`
-      - `biped`
-      - `vehicle`
-      - `equipment`
-      - `device machine`
-      - `sound scenery`
-      - `light fixture`
-- Source Files
-  - Import
-     - [ ] Support JMS from other Halo games
+- [ ] Organize alphabetically sub-materials from Multi/Sub-Obj
