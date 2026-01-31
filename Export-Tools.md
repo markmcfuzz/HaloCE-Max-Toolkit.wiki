@@ -122,16 +122,19 @@ JMS file written successfully
 - Partially support for selected face region aka multi-region on single sealed models. It only works on models that are linked to a single node. It does not work on models with a Skin modifier and will not be supported.
 
 ### 6. Extended Metadata
-> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This metadata can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
+> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This data can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
 
-- Support extended metadata written after the last triangle data. This includes **absolute shader bitmap paths** and **smoothing group data**.
-- The JMS Exporter now captures and writes extended metadata. 
-  - `;### SHADER/BITMAP PATHS ###`
-    - Support **Physical Material** and **Standard Material** types.
-    - Exports absolute bitmap paths for each shader.
-  - `;### SMOOTHING GROUPS ###`
-    - Exports smoothing group data for each triangle.
-
+- **Shader/Bitmap Paths**
+  - Now each shader in the JMS file can have an associated bitmap path that specifies the location of the texture file used by that shader.
+    - These paths are typically absolute paths pointing to the texture files on the user's system.
+  - Support for both **Physical Material** and **Standard Material** types in 3ds Max. 
+    - The exporter extracts the bitmap paths from the materials assigned to the model's faces.
+- **Smoothing Groups**
+  - First data is the number of triangles in the model.
+  - Then, for each triangle, a smoothing group value is written.
+  - Each triangle in the JMS file can have an associated smoothing group value, which is an integer representing the smoothing group to which that triangle belongs. (this value is a bit flag)
+  - The exporter retrieves the smoothing group information from the mesh faces in 3ds Max and includes it in the JMS file.
+  
 - **Example structure in a real JMS file:** After the triangle data and a blank line, the following sections are added.
   - **JMS**
     ```
@@ -180,4 +183,3 @@ JMS file written successfully
         ]
     }
     ```
-
