@@ -210,7 +210,7 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
 
 # JMS Importer
 
-> - I'm focusing on adding a `JMS Importer` with a high level of accuracy and fidelity to the original JMS files, this is only possible with [Extended Metadata](#2-extended-metadata)
+> - I'm focusing on adding a `JMS Importer` with a high level of accuracy and fidelity to the original JMS files, this is only possible with [Extended Metadata](#2-read-extended-metadata)
 <br>
 
 > If the JMS file does not contain `Extended Metadata`, the model will be imported without smoothing groups. Since the mesh is welded, it will appear overly smooth, similar to plasticine.
@@ -250,17 +250,27 @@ Materials will be assigned a checker texture by default.
 - **Materials:**
   - Create a Multi/Sub-Object material with only the required number of sub-materials, and rename them based on the shader names.
 - **Shader Texture Paths:** 
-  - Only works with [Extended Metadata](#2-extended-metadata)
+  - Only works with [Extended Metadata](#2-read-extended-metadata)
     - Apply absolute bitmap paths to materials.
     - Support for multiple texture formats: `.tif`, `.png`, `.bmp`, `.tga`, and `.dds`.
 
-### 2. Extended Metadata
+### 2. Read Extended Metadata
 > Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This metadata can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
 
-- **JMS Extended Metadata**
-  - Support extended metadata readed after the last triangle data. This includes **absolute shader bitmap paths** and **smoothing group data**.
-  - This allows for a more accurate representation of 3ds Max scenes when importing and exporting JMS files.
-### JMS
+- **Shader/Bitmap Paths**
+  - After triangle data + blank space.
+  - Now each shader in the JMS file can have an associated bitmap path that specifies the location of the texture file used by that shader.
+    - These paths are typically absolute paths pointing to the texture files on the user's system.
+  - Support for both **Physical Material** and **Standard Material** types in 3ds Max. 
+    - The exporter extracts the bitmap paths from the materials assigned to the model's faces.
+- **Smoothing Groups**
+  - After blank space in last bitmap path.
+  - First data is the number of triangles in the model.
+  - Then, for each triangle, a smoothing group value is written.
+  - Each triangle in the JMS file can have an associated smoothing group value, which is an integer representing the smoothing group to which that triangle belongs. (this value is a bit flag)
+  - The exporter retrieves the smoothing group information from the mesh faces in 3ds Max and includes it in the JMS file.
+
+- **JMS**
   ```
   1
   0
