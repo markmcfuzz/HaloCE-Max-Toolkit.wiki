@@ -71,12 +71,12 @@ This alone saves a significant amount of time.
 ### Source Files
 - Import
   - [x] Jointed Model Animation (JMA)
+  - [x] Import (JMS)
 - Export
   - [x] Jointed Model Skeleton (JMS)
   - [x] Jointed Model Animation (JMA)
 
 ### In Progress
-- [ ] Import (JMS)
 - [ ] Shader Read Modules
 
 ### Planned
