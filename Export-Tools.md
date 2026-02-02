@@ -25,6 +25,7 @@ Jointed Model Skeleton (JMS) is text-based intermediate geometry file format use
     - Pathfinding spheres and mass point physics: `+`
 - Regions
 - Material names
+- Bitmap Paths
 
 ### 2. Validations
 - Detailed error reporting for common export issues.
@@ -76,38 +77,54 @@ Jointed Model Skeleton (JMS) is text-based intermediate geometry file format use
 ### 4. Optimizations
 - Batched file writing for improved export speeds.
   - **8× faster** on typical models (e.g., cyborg with all LODs: **1.1 s** vs **8.92 s**).
-  - **3.3× faster** on large models (e.g., ~60k polygons: **15 s** vs **50 s**).
-```re
-=== JMS EXPORT PERFORMANCE ===
-Node extraction: 1 ms (3 nodes)
-Marker extraction: 0 ms (5 markers)
-Shader extraction: 90 ms (15 shaders)
-Region extraction: 4 ms (3 regions)
-    Pre-calculation cache: 257 ms
-    Pre-calculation cache: 270 ms
-    Pre-calculation cache: 233 ms
-  Geometry breakdown (3 objects):
-    Region mapping: 19 ms
-    Material mapping: 160 ms
-    Vertex creation: 203 ms
-    Normal calculation: 1505 ms
-    Skinning: 228 ms
-    Triangle creation: 2668 ms
-Geometry extraction: 3867 ms (177444 vertices, 59148 triangles)
-TOTAL TIME: 3976 ms
-=============================
+  - **3.3× faster** on large models (e.g., ~60k polygons: **15.8 s** vs **50 s**).
+  <br>
 
-=== WRITING JMS FILE ===
-JMS file written successfully
-    Version: 8200
-    Nodes: 3
-    Shaders: 15
-    Markers: 5
-    Regions: 3
-    Vertices: 177444
-    Triangles: 59148
-    Write time: 10953 ms
-```
+  <details> <summary>Log File</summary>
+  <br>
+
+	```css
+	=== EXPORT SCENE DATA ===
+	[TIMESTAMP] Node extraction: 1 ms (3 nodes)
+	[TIMESTAMP] Marker extraction: 1 ms (5 markers)
+	[TIMESTAMP] Shader extraction: 96 ms (15 shaders)
+	[TIMESTAMP] Region extraction: 4 ms (3 regions)
+	[TIMESTAMP]     Pre-calculation cache: 34 ms
+	[TIMESTAMP]     Pre-calculation cache: 291 ms
+	[TIMESTAMP]     Pre-calculation cache: 30 ms
+	[TIMESTAMP] Geometry breakdown (3 objects):
+	[TIMESTAMP]     Region mapping: 17 ms
+	[TIMESTAMP]     Material mapping: 278 ms
+	[TIMESTAMP]     Vertex creation: 616 ms
+	[TIMESTAMP]     Normal calculation: 1022 ms
+	[TIMESTAMP]     Skinning: 317 ms
+	[TIMESTAMP]     Triangle creation: 7314 ms
+	[TIMESTAMP] Geometry extraction: 8562 ms (82772 vertices, 59148 triangles)
+	TOTAL TIME: 8736 ms
+	=============================
+	
+	=== WRITING JMS FILE ===
+	[INFO] Writing header...
+	[INFO] Writing nodes...
+	[INFO] Writing shaders...
+	[INFO] Writing markers...
+	[INFO] Writing regions...
+	[INFO] Writing vertices...
+	[INFO] Writing triangles...
+	[INFO] Writing extended metadata...
+	[INFO]     Version: 8200
+	[INFO]     Nodes: 3
+	[INFO]     Shaders: 15
+	[INFO]     Markers: 5
+	[INFO]     Regions: 3
+	[INFO]     Vertices: 82772
+	[INFO]     Triangles: 59148
+	TOTAL WRITE TIME: 7083 ms
+	=============================
+	```
+
+  </details>
+
 - Improved memory management for complex scenes.
 - Skin weights are now pre-cached for faster processing and more reliable bone assignment.
 
@@ -122,14 +139,8 @@ JMS file written successfully
 - Partially support for selected face region aka multi-region on single sealed models. It only works on models that are linked to a single node. It does not work on models with a Skin modifier and will not be supported.
 
 ### 6. Export Extended Metadata
-> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This data can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
+> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This data can include more details from the model, like smoothing groups and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
 
-- **Shader/Bitmap Paths**
-  - After triangle data + blank space.
-  - Now each shader in the JMS file can have an associated bitmap path that specifies the location of the texture file used by that shader.
-    - These paths are typically absolute paths pointing to the texture files on the user's system.
-  - Support for both **Physical Material** and **Standard Material** types in 3ds Max. 
-    - The exporter extracts the bitmap paths from the materials assigned to the model's faces.
 - **Smoothing Groups**
   - After blank space in last bitmap path.
   - First data is the number of triangles in the model.
