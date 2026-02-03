@@ -102,7 +102,7 @@ _Note: This only will works with models linked into a single node, **NOT** with 
 ### 8. Additional improvements.
 - Asigns a different layer for each type objects in scene.
     - Geometry objects are placed in the ***Geometry Model*** layer.
-    - Materials appear in the **Markers** layer.
+    - Markers appear in the **Markers** layer.
     - Nodes/Bones appear in the **Nodes** layer.
 - Improved import speed.
 - Convert into **bones** the nodes with the prefix:
