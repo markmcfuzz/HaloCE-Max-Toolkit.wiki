@@ -250,16 +250,12 @@ Materials will be assigned a checker texture by default.
 - **Materials:**
   - Create a Multi/Sub-Object material with only the required number of sub-materials, and rename them based on the shader names.
 - **Shader Texture Paths:** 
-  - Only works with [Extended Metadata](#2-read-extended-metadata)
     - Apply absolute bitmap paths to materials.
     - Support for multiple texture formats: `.tif`, `.png`, `.bmp`, `.tga`, and `.dds`.
 
 ### 2. Read Extended Metadata
-> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This metadata can include details such as texture paths, smoothing groups, and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
+> Extended metadata is additional information stored in JMS files that goes beyond the basic geometry data. This metadata can include details such as smoothing groups and other attributes that help preserve the original appearance and structure of 3D models when they are imported and exported.
 
-- **Shader/Bitmap Paths**
-  - Now each shader in the JMS file can have an associated bitmap path that specifies the location of the texture file used by that shader.
-    - These paths are typically absolute paths pointing to the texture files on the user's system.
 - **Smoothing Groups**
   - First data is the number of triangles in the model.
   - Then, for each triangle, a smoothing group value is written.
@@ -277,10 +273,6 @@ Materials will be assigned a checker texture by default.
   0
   0
   0 1 2
-  
-  ;### SHADER/BITMAP PATHS ###
-  shader_hull
-  absolute\bitmap\path
   
   ;### SMOOTHING GROUPS ###
   1
@@ -306,14 +298,6 @@ Materials will be assigned a checker texture by default.
                   "v1": 1,
                   "v2": 2
               }
-          }
-      ]
-  },
-  "shader_bitmap_paths": {
-      "items": [
-          {
-              "shader_name": "shader_hull",
-              "bitmap_path": "absolute\\bitmap\\path"
           }
       ]
   },
