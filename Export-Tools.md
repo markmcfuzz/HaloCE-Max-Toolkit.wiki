@@ -153,17 +153,13 @@ Jointed Model Skeleton (JMS) is text-based intermediate geometry file format use
 
 **Extended Metadata in `.JMS` File**
 
-[jms_extended_example.JMS.txt](https://github.com/user-attachments/files/24978847/jms_structure_extended_example.JMS.txt)
+[jms_extended_example.JMS.txt](https://github.com/user-attachments/files/25152428/jms_structure_extended_example.JMS.txt)
 
 ```
 1
 0
 0
 0 1 2
-
-;### SHADER/BITMAP PATHS ###
-shader_hull
-absolute\bitmap\path
 
 ;### SMOOTHING GROUPS ###
 1
@@ -173,9 +169,9 @@ absolute\bitmap\path
 
 **Extended Metadata in `.json` File**
 
-[jms_structure_extended.json](https://github.com/user-attachments/files/24978713/jms_structure_extended.json)
+[jms_extended_struct.json](https://github.com/user-attachments/files/25152440/jmsExtended.json)
 
-[jms_extended_example.json](https://github.com/user-attachments/files/24978844/jms_structure_extended_example.json)
+[jms_extended_example.json](https://github.com/user-attachments/files/25152445/jms_structure_extended_example.json)
 
 ```json
     "triangles": {
@@ -189,14 +185,6 @@ absolute\bitmap\path
                 "v1": 1,
                 "v2": 2
             }
-        }
-    ]
-},
-"shader_bitmap_paths": {
-    "items": [
-        {
-            "shader_name": "shader_hull",
-            "bitmap_path": "absolute\\bitmap\\path"
         }
     ]
 },
