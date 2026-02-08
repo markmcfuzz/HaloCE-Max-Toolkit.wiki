@@ -248,7 +248,7 @@ Materials will be assigned a checker texture by default.
 - **Regions:**
   - Create `Named Selection Sets` based on region names.
 - **Materials:**
-  - Create a Multi/Sub-Object material with only the required number of sub-materials, and rename them based on the shader names.
+  - Create a Multi/Sub-Object material with only the required number of sub-materials, and rename them based on the shader names. Also add special symbols for collision.
 - **Shader Texture Paths:** 
     - Apply absolute bitmap paths to materials.
     - Support for multiple texture formats: `.tif`, `.png`, `.bmp`, `.tga`, and `.dds`.
@@ -266,7 +266,7 @@ Materials will be assigned a checker texture by default.
 
 **Extended Metadata in `.JMS` File**
 
-[jms_extended_example.JMS.txt](https://github.com/user-attachments/files/24978847/jms_structure_extended_example.JMS.txt)
+[jms_extended_example.JMS.txt](https://github.com/user-attachments/files/25152428/jms_structure_extended_example.JMS.txt)
 
   ```
   1
@@ -282,9 +282,9 @@ Materials will be assigned a checker texture by default.
 
 **Extended Metadata in `.json` File**
 
-[jms_structure_extended.json](https://github.com/user-attachments/files/24978713/jms_structure_extended.json)
+[jms_extended_struct.json](https://github.com/user-attachments/files/25152440/jmsExtended.json)
 
-[jms_extended_example.json](https://github.com/user-attachments/files/24978844/jms_structure_extended_example.json)
+[jms_extended_example.json](https://github.com/user-attachments/files/25152445/jms_structure_extended_example.json)
 
   ```json
       "triangles": {
@@ -312,8 +312,8 @@ Materials will be assigned a checker texture by default.
 
 ### 3. Fast Processing
 - **Read and Import**
-  - In a model with 7215 triangles: 
-    - Import time is around `1.83 seconds` vs `7.38 seconds` with the **JMS Importer by LaikaGlove**.
+  - In a model with 7215 triangles:
+    - Import time is around `1.8 seconds` vs `8.63 seconds` with the **JMS Importer by LaikaGlove**.
 
 > - This ensures that when the JMS files are re-imported, they retain important information for accurate reconstruction of the scene.
 > - The JMS files still compiling correctly with tool/invader, meta data doesn't affect the compatibility.
