@@ -33,4 +33,4 @@ This tool reads camera track **control points** and reconstructs the camera's po
 <br>
 
 ## Demo
->Record demonstrating the import process and showcasing the resulting camera animation in 3ds Max.
+https://github.com/user-attachments/assets/fc97cc63-078d-432c-b8c1-e2b5187ba351
