@@ -1,4 +1,3 @@
-# GBX/Model Importer
 The **GBXModel Importer** allows you to import Halo CE `.gbxmodel` files directly into a **3ds Max scene**.
 
 This tool reconstructs geometry, bones, regions, materials, and textures to accurately represent the original in-game model.

@@ -1,5 +1,3 @@
-# Physics Importer
-
 The Physics Importer is a tool for 3ds Max that allows users to import physics data from Halo CE directly into their 3D scenes. This tool is designed to help Halo CE modders visualize and work with physics data within 3ds Max.
 
 <br>

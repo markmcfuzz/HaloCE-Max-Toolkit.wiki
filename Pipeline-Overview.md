@@ -1,5 +1,3 @@
-# Pipeline Overview
-
 This page describes how the **Halo CE Max Toolkit** interacts with the Halo asset pipeline.
 
 The toolkit integrates **Autodesk 3ds Max scenes**, **Halo source formats**, and **Halo tag files**, allowing assets to move between these systems.

@@ -1,5 +1,3 @@
-# Development Roadmap
-
 This page outlines the current direction of the **Halo CE Max Toolkit**.
 
 ---

@@ -9,7 +9,7 @@
 ## Import Tools
 
 * [GBXModel Importer](GBXModel-Importer)
-* [Model Collision Geometry Importer](Collision-Importer)
+* [Model Collision Geometry Importer](Model-Collision-Geometry-Importer)
 * [Physics Importer](Physics-Importer)
 * [Camera Track Importer](Camera-Track-Importer)
 * [JMA Importer](JMA-Importer)
@@ -27,9 +27,9 @@
 
 ## Utility Tools
 
-* [JMS Formatter](JMS-Formatter)
-* [Extract Model Animations](Extract-Model-Animations)
-* [Sphere To Helper](Sphere-To-Helper)
+* [JMS Format Converter](JMS-Format-Converter)
+* [Extract Model Animations](Model-Animations-To-Source)
+* [Sphere To Helper](Sphere-To-Helper-Converter)
 
 ---
 
@@ -44,5 +44,5 @@
 
 * [Feature Support](Feature-Support)
 * [History](History)
-* [Development Roadmap](Roadmap)
+* [Development Roadmap](Development-Roadmap)
 * [Advanced Users](Advanced-Users)

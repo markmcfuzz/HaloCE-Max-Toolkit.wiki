@@ -1,5 +1,3 @@
-# Feature Support
-
 This page lists the currently supported features of the **Halo CE Max Toolkit**.
 
 ---

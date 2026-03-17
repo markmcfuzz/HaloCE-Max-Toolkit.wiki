@@ -12,7 +12,7 @@ Each importer is designed to accurately reconstruct Halo tag data inside 3ds Max
 
 Imports Halo CE `.gbxmodel` files including geometry, bones, regions, and materials.
 
-➡ [GBXModel Importer](GBXModel-Importer)
+→ [GBXModel Importer](GBXModel-Importer)
 
 ---
 
@@ -20,7 +20,7 @@ Imports Halo CE `.gbxmodel` files including geometry, bones, regions, and materi
 
 Imports model collision geometry and associated properties used by the Halo engine.
 
-➡ [Model Collision Geometry Importer](Collision-Importer)
+→ [Model Collision Geometry Importer](Collision-Importer)
 
 ---
 
@@ -28,7 +28,7 @@ Imports model collision geometry and associated properties used by the Halo engi
 
 Imports physics mass points and visualizes them in the 3ds Max scene.
 
-➡ [Physics Importer](Physics-Importer)
+→ [Physics Importer](Physics-Importer)
 
 ---
 
@@ -36,7 +36,7 @@ Imports physics mass points and visualizes them in the 3ds Max scene.
 
 Imports camera track data from Halo CE tags for use in 3ds Max.
 
-➡ [Camera Track Importer](Camera-Track-Importer)
+→ [Camera Track Importer](Camera-Track-Importer)
 
 ---
 
@@ -44,7 +44,7 @@ Imports camera track data from Halo CE tags for use in 3ds Max.
 
 Imports `.JMA` animation family source files (`.JMO`, `JMM`, `JMT`, `JMR` etc.)
 
-➡ [JMA Importer](JMA-Importer)
+→ [JMA Importer](JMA-Importer)
 
 ---
 
@@ -52,4 +52,4 @@ Imports `.JMA` animation family source files (`.JMO`, `JMM`, `JMT`, `JMR` etc.)
 
 Imports `.JMS` source files with support for extended metadata such as smoothing groups.
 
-➡ [JMS Importer](JMS-Importer)
+→ [JMS Importer](JMS-Importer)

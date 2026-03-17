@@ -1,5 +1,3 @@
-# JMS Importer
-
 The **JMS Importer** allows you to import Halo `.JMS` source files directly into **Autodesk 3ds Max**.
 
 The importer reconstructs the original scene structure with high accuracy, including geometry, nodes, markers, regions, and materials. When available, it can also read **Extended Metadata** written by the JMS exporter to restore additional mesh information such as smoothing groups.

@@ -1,5 +1,3 @@
-# Camera Track Importer
-
 This importer allows you to import `.camera_track` data from Halo CE tags into Autodesk 3ds Max.
 
 This tool reads camera track **control points** and reconstructs the camera's position and orientation. It also creates a target camera and animates it based on the control points, allowing you to visualize the camera movement directly within the 3ds Max scene.

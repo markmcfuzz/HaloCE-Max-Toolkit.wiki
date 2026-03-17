@@ -14,7 +14,7 @@ Exports **Jointed Model Skeleton (`.JMS`)** files from a 3ds Max scene.
 
 The exporter supports geometry, node hierarchy, markers, vertex weights, materials, and regions, and can also write **Extended Metadata** to preserve additional mesh information such as smoothing groups.
 
-➡ [JMS Exporter](JMS-Exporter)
+→ [JMS Exporter](JMS-Exporter)
 
 ---
 
@@ -24,7 +24,7 @@ Exports **Jointed Model Animation (`.JMA`)** files from animation data in a 3ds 
 
 Supports exporting animation transforms for nodes and can be used to generate animation source files for Halo models.
 
-➡ [JMA Exporter](JMA-Exporter)
+→ [JMA Exporter](JMA-Exporter)
 
 ---
 
@@ -34,4 +34,4 @@ Exports **camera track animation data** from 3ds Max scenes for use in Halo came
 
 This allows camera paths created in 3ds Max to be converted into Halo-compatible camera track data.
 
-➡ [Camera Track Exporter](Camera-Track-Exporter)
+→ [Camera Track Exporter](Camera-Track-Exporter)

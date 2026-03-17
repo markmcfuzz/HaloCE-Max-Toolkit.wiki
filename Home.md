@@ -12,7 +12,7 @@ The **Halo CE Max Toolkit** is a suite of tools for **Autodesk 3ds Max** designe
 
 If you are looking for installation instructions, please see the repository README.
 
-➡ [**Installation Guide**](https://github.com/markmcfuzz/HaloCE-Max-Toolkit#installation)
+→ [**Installation Guide**](https://github.com/markmcfuzz/HaloCE-Max-Toolkit#installation)
 
 ---
 
@@ -25,7 +25,7 @@ If you are looking for installation instructions, please see the repository READ
 Tools used to import Halo CE assets into 3ds Max.
 
 * [GBXModel Importer](GBXModel-Importer)
-* [Model Collision Geometry Importer](Collision-Importer)
+* [Model Collision Geometry Importer](Model-Collision-Geometry-Importer)
 * [Physics Importer](Physics-Importer)
 * [Camera Track Importer](Camera-Track-Importer)
 * [JMA Importer](JMA-Importer)
@@ -43,9 +43,9 @@ Tools used to export source files from 3ds Max for Halo CE.
 
 Utility tools for working with Halo tags, source files and 3ds Max scenes.
 
-* [JMS Formatter](JMS-Formatter)
-* [Extract Model Animations](Extract-Model-Animations)
-* [Sphere To Helper](Sphere-To-Helper)
+* [JMS Format Converter](JMS-Format-Converter)
+* [Extract Model Animations](Model-Animations-To-Source)
+* [Sphere To Helper](Sphere-To-Helper-Converter)
 
 ---
 
@@ -67,7 +67,7 @@ Documentation about internal systems and formats used by the toolkit.
 
 * [Feature Support](Feature-Support)
 * [History](History)
-* [Development Roadmap](Roadmap)
+* [Development Roadmap](Development-Roadmap)
 * [Advanced Users](Advanced-Users)
 
 ---

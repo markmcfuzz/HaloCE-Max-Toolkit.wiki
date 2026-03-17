@@ -1,5 +1,3 @@
-## History
-
 > This project was born out of a personal need. As **Blender** has gradually become the standard tool for <br> 
 many Halo modders, it also offers a fairly robust and modern toolset. 
 >

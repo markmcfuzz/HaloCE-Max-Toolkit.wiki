@@ -1,5 +1,3 @@
-# JMS Exporter
-
 **Jointed Model Skeleton (JMS)** is a text-based intermediate geometry format used by Halo's toolchain to compile models and level data into tag formats.
 
 A JMS file stores information such as:

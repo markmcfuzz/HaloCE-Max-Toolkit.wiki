@@ -1,5 +1,3 @@
-# Extended Metadata
-
 **Extended Metadata** is an optional data block written by the **Halo CE Max Toolkit** to preserve information that is not stored in the original Halo source formats.
 
 The system is designed to extend multiple Halo asset formats while remaining fully compatible with the original toolchain.
