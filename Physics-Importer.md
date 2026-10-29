@@ -11,12 +11,14 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
 ## Features
 
 ### Accurate Mass Points
-- Create spheres for each mass point readed in the correct positions.
-- Fast Import
+- Creates a sphere for each mass point in its correct position and radius.
+- Fast import.
 - Uses **forward/up** vectors from physics data for proper mass points rotation.
-- Links spheres to node names if existing in the scene. 
-  - if not detected nodes in the scene, it will also import the mass points in their respective positions and rotations.
-- Visual distinction by **friction type**: `Orange = Point`, `Cyan = Forward`, `Magenta = Left` , `Green = Up`
+- Links spheres to their nodes if they exist in the scene.
+  - If no nodes are found in the scene, the mass points are still imported in their positions and rotations.
+- Names each sphere with the `+` prefix (for example `+mass point front`).
+- Places the spheres in the `Physics` layer.
+- Visual distinction by **friction type**: `Orange = Point`, `Cyan = Forward`, `Rose = Left`, `Green = Up`, `Yellow = Unknown`
   - Imported tags:
     - `pelican.gbxmodel`
     - `pelican.physics` <br><br><br>
@@ -30,13 +32,13 @@ The Physics Importer is a tool for 3ds Max that allows users to import physics d
 <br>
 
 ## How to Use
-1. Go to **Halo CE Toolkit → Import → Physics Tag**.
+1. Go to **Halo CE Toolkit -> Import -> Physics Tag**.
 2. Select a `.physics` file.
 3. The importer will automatically create spheres for each mass point in the correct positions and rotations, and link them to their respective nodes if existing in the scene.
 
 <br>
 
 ## Demo
->Record a video showing the importer in action.
+> **[VIDEO PLACEHOLDER]** Record a video showing the Physics Importer in action.
 
 ---
