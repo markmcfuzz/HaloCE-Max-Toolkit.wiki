@@ -5,9 +5,11 @@ The system is designed to extend multiple Halo asset formats while remaining ful
 Currently the metadata system is used for:
 
 * **JMS** (model source files)
-* **JMA** (animation source files)
+* **JMA** (animation source files) - planned, not implemented yet
 
 Standard Halo tools ignore this metadata, ensuring that the files remain fully compatible with the original compilation pipeline.
+
+Writing the metadata is controlled by **Include Extended Metadata** in [Settings](Settings) (enabled by default).
 
 ---
 
