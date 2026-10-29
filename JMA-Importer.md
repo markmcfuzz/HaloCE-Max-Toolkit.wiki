@@ -23,8 +23,10 @@ The importer applies animation keyframes to scene nodes based on the JMA file da
 * Creates keyframes for **rotation** (orientation)
 * Creates keyframes for **scale** (uniform scaling)
 * Applies keyframes for all frames in the animation
+* Removes the keys left by a previous import before applying the new animation, so bones don't glitch between frames
 * Sets animation range automatically
 * Sets frame rate from file data
+* Moves the time slider to frame 0 after importing
 
 **Coordinate Conversion**
 * Automatic conversion from Halo coordinate system to 3ds Max
@@ -36,6 +38,10 @@ The importer applies animation keyframes to scene nodes based on the JMA file da
 * Continues import even if some nodes are missing
 * Warns about missing nodes
 * Applies animation to all matched nodes
+
+**Visible Nodes Only**
+* Hidden nodes are skipped silently and keep their current animation
+* Hide the bones you don't want to animate to import only part of an animation, for example the upper body only (see [Example 2](#example-2-partial-import-upper-body-only))
 
 ---
 
@@ -157,16 +163,9 @@ Performance scales linearly with frame count and node count.
 
 ## Extended Metadata Support
 
-The importer can read **JMA Extended Metadata** if present in the file.
+JMA files don't support **Extended Metadata** yet. It is planned for a future update to restore helper and controller animations.
 
-Extended metadata for JMA files may include:
-* Additional node attributes
-* Custom animation flags
-* Editor-specific data
-
-Standard JMA files without metadata are fully supported.
-
-➡ See [**Extended Metadata**](Extended-Metadata) for the full format specification.
+-> See [**Extended Metadata**](Extended-Metadata) for details.
 
 ---
 
@@ -177,6 +176,11 @@ The JMA Importer works with:
 * JMA files exported from `Halo Asset Blender Development Toolset`
 * JMA files extracted with `Model Animations to Source` tool from `Halo CE Max Toolkit`
 * JMA files from other Halo titles as long as they have compatible structure (tested up to Halo 4)
+* JMA files converted with the [Retargeting](Retargeting) tool
+* JMA files renamed with the [Node Renamer](Node-Renamer)
+
+> [!NOTE]
+> Only JMA version `16392` is supported. Files with another version are rejected and the error is printed in the MaxScript Listener.
 
 ---
 
@@ -190,7 +194,7 @@ The JMA Importer works with:
    - Ensure node names match those in the JMA file
 
 2. **Select animation file**:
-   - Go to **Halo CE Toolkit → Import → Animation (JMA)**
+   - Go to **Halo CE Toolkit -> Import -> Jointed Model Animation (JMA)**
    - Browse to a `.JMA` (or `.JMO`, `.JMR`, etc.) file
    - Click Open
 
@@ -230,7 +234,7 @@ After import:
 
 **Solution:**
 * Import the model/skeleton first using JMS Importer
-* Verify node names match exactly (case-sensitive)
+* Verify node names match the names in the file
 * Check that nodes are not hidden
 * Look at MaxScript Listener for missing node warnings
 
@@ -268,22 +272,22 @@ After import:
 
 ### Example 1: Full Animation Import
 
-1. Import skeleton: **Halo CE Toolkit → Import → GBXModel Tag/Jointed Model Skeleton (JMS)**
+1. Import skeleton: **Halo CE Toolkit -> Import -> GBX-Model Tag / Jointed Model Skeleton (JMS)**
 2. Select `cyborg.gbxmodel/JMS`
-3. Import animation: **Halo CE Toolkit → Import → Jointed Model Animation (JMA)**
+3. Import animation: **Halo CE Toolkit -> Import -> Jointed Model Animation (JMA)**
 4. Select `stand unarmed idle.JMA`
 5. Animation applies to all nodes automatically
 6. Preview in viewport
 
 ### Example 2: Partial Import (Upper Body Only)
 
-1. Import skeleton: **Halo CE Toolkit → Import → GBXModel Tag/Jointed Model Skeleton (JMS)**
+1. Import skeleton: **Halo CE Toolkit -> Import -> GBX-Model Tag / Jointed Model Skeleton (JMS)**
 2. Select `elite.gbxmodel/JMS`
-3. Import animation: **Halo CE Toolkit → Import → Jointed Model Animation (JMA)**
+3. Import animation: **Halo CE Toolkit -> Import -> Jointed Model Animation (JMA)**
 4. Select `stand pistol idle.JMA`
 5. Select all bones and delete keyframes from 1 onwards, leaving only keyframe 0 for idle pose.
 6. Hide pelvis down hierarchy in the scene (e.g., `bip01 pelvis`, `bip01 l thigh`, `bip01 r thigh` etc)
-7. Import animation: **Halo CE Toolkit → Import → Jointed Model Animation (JMA)**
+7. Import animation: **Halo CE Toolkit -> Import -> Jointed Model Animation (JMA)**
 8. Select `stand pistol throw-grenade.JMA`
 9. Animation only applies to unhidden nodes
 10. Preview in viewport - upper body animates while legs remain idle, allowing you to mix and match animations.
@@ -293,13 +297,13 @@ After import:
 ## FAQ
 
 **Q: Do I need the model imported before importing animation?**  
-A: Yes. The importer applies keyframes to existing scene nodes. Import the skeleton with the GBXModel Tag or JMS Importer first.
+A: Yes. The importer applies keyframes to existing scene nodes. Import the skeleton with the GBXModel Importer or the JMS Importer first.
 
 **Q: Can I import multiple animations into one scene?**  
-A: You can import one animation at a time. Each import replaces existing keyframes on the affected nodes. To work with multiple animations, save separate scene files or use animation layers.
+A: You can import one animation at a time. Each import removes the existing keyframes of the visible matched nodes and applies the new ones. To work with multiple animations, save separate scene files or use animation layers.
 
 **Q: What if node names don't match exactly?**  
-A: The importer matches by exact name (case-sensitive). Rename nodes in your scene to match the JMA file, or edit the JMA file's node names.
+A: The importer matches by name. Rename the nodes in your scene to match the JMA file, rename the nodes of the files with the [Node Renamer](Node-Renamer), or use the [Retargeting](Retargeting) tool if the skeletons are different.
 
 **Q: Will this work with Biped or CAT rigs?**  
 A: Yes, as long as the node names match. The importer applies transforms to any scene object.
