@@ -35,7 +35,10 @@ The exporter can also write **extended metadata**, which preserves additional sc
 
 Some tools in the toolkit can generate Halo tags directly without requiring intermediate source files.
 
-This is currently used for features such as **camera track**.
+This is currently used for:
+
+- **Camera tracks**, written by the toolkit's own tag writer ([Camera Track Exporter](Camera-Track-Exporter)).
+- **Shader tags**, created from GlyphFX materials with `invader-edit` ([Shaders Exporter](Shaders-Exporter)).
 
 ```
 3ds Max Scene
@@ -43,7 +46,7 @@ This is currently used for features such as **camera track**.
 Exporter
 ↓
 Tag File
-(camera_track)
+(camera_track / shader_*)
 ```
 
 This workflow bypasses the traditional Halo source file pipeline.
@@ -78,6 +81,24 @@ During this process, the toolkit reconstructs scene information such as:
 
 This allows Halo assets to be inspected, edited, or converted within 3ds Max.
 
+Tag importers read the tag files with the [Generic Parser](Generic-Parser), and the shaders referenced by models and levels are rebuilt as [GlyphFX](GlyphFX-Shaders) materials.
+
+---
+
+# Tag to Source Extraction
+
+Compiled animation tags can be converted back to source files without 3ds Max scenes:
+
+```
+.model_animations
+↓
+Model Animations Extractor
+↓
+Source Files (.JMA / .JMO / .JMR / ...)
+```
+
+See [Model Animations Extractor](Model-Animations-To-Source).
+
 ---
 
 # Round-Trip Workflow
@@ -111,6 +132,11 @@ The following table summarizes how different formats interact with the toolkit.
 Format | Import | Export | Notes
 ------ | ------ | ------ | ------
 JMS | Yes | Yes | Supports Extended Metadata
-JMA | Yes | Yes | N/A
-GBXModel Tag | Yes | No | Imported for scene reconstruction
+JMA family (JMA, JMO, JMR, JMM, JMT, JMW, JMZ) | Yes | Yes | Can be retargeted and renamed in batch
+GBXModel Tag | Yes | No | Imported for scene reconstruction, with GlyphFX materials
+Model Collision Geometry Tag | Yes | No | Imported for scene reconstruction
+Physics Tag | Yes | No | Imported for scene reconstruction
+Scenario Structure BSP Tag | Yes | No | Imported for scene reconstruction, with GlyphFX materials
+Model Animations Tag | Yes (as JMA family) | No | Extracted to source files
 Camera Track Tag | Yes | Yes | Can be generated directly and imported
+Shader Tags | Yes (as materials) | Yes | Exported from GlyphFX materials with invader-edit
