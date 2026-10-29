@@ -34,7 +34,7 @@ Supported data includes:
 * Automatic node hierarchy sorting using depth-first traversal
 * First child index calculation
 * Next sibling index calculation
-* Node checksum validation
+* Node checksum written as `0`, so Tool never rejects the animation for a checksum mismatch
 
 **Coordinate Conversion**
 * Automatic conversion from 3ds Max coordinate system to Halo coordinate system
@@ -93,7 +93,7 @@ The exporter validates that exactly one root node exists in the scene.
 
 **Requirements:**
 * Root node must be visible (not hidden)
-* Root node must have no parent
+* Root node must have no parent, or be the only node linked to a helper container (see [Root Nodes Linked to Helpers](#root-nodes-linked-to-helpers))
 * Root node must use a valid node prefix (`b`, `b_`, `bone`, `frame`, `bip01`)
 
 **Example error message:**
@@ -119,6 +119,7 @@ The exporter validates that animation data exists in the scene.
 * At least one node must have position, rotation, or scale keyframes
 * Animation range must span multiple frames
 * Biped and CAT objects are automatically considered animated
+* Animated helpers (splines, dummies, points) also count as animation
 
 **Example error message:**
 ```
@@ -129,6 +130,33 @@ Animation range: frames 0 to 90
 ```
 
 </details>
+
+---
+
+## Root Nodes Linked to Helpers
+
+The root node can be linked to a **helper object** (Editable Spline, Dummy or Point) instead of having no parent.
+
+This is useful to fix animations that are oriented in the wrong direction without editing their keyframes:
+
+1. Create an **Editable Spline** (recommended), Dummy or Point.
+2. Link the root node to it.
+3. Rotate the helper until the animation faces the right direction.
+4. Export. The helper's rotation is **baked** into the root node of every frame.
+
+**Requirements:**
+* The root node must be the only visible node linked to the helper.
+* The helper must be visible.
+
+---
+
+## Animation Sources
+
+The exporter reads the final transform of each node at every frame, so animations driven by other objects export correctly:
+* Keyframes on the nodes
+* Helpers (Dummies, Points, Splines)
+* IK solvers and constraints (for example **Link Constraint**)
+* Biped and CAT controllers
 
 ---
 
@@ -217,14 +245,9 @@ The exporter includes performance improvements for faster animation processing.
 
 ## Extended Metadata Support
 
-The exporter can write **JMA Extended Metadata** to preserve additional information.
+JMA files don't support **Extended Metadata** yet. Support for helper and controller animation data is planned.
 
-Extended metadata for JMA files may include:
-* Additional node attributes
-* Custom animation flags
-* Editor-specific data
-
-➡ See [**Extended Metadata**](Extended-Metadata) for the full format specification.
+-> See [**Extended Metadata**](Extended-Metadata) for details.
 
 ---
 
@@ -244,7 +267,7 @@ Extended metadata for JMA files may include:
 
 ### Export
 
-1. Go to **Halo CE Toolkit → Export → Animation (JMA/JMO/JMR/etc.)**
+1. Go to **Halo CE Toolkit -> Export -> Jointed Model Animation (JMA)**
 2. Select the desired animation format from the file type dropdown
 3. Choose a save location and filename
 4. The exporter will:
@@ -267,7 +290,7 @@ Extended metadata for JMA files may include:
 A JMA file contains:
 
 ```
-16394             -- JMA version
+16392             -- JMA version
 90                -- Frame count
 30                -- Frame rate
 0                 -- Actor names index
@@ -302,7 +325,7 @@ spine1
 
 **Solution:**
 * Ensure you have exactly one root node
-* Verify the root node has no parent
+* Verify the root node has no parent, or is the only node linked to a helper
 * Check that the root node is visible
 * Ensure the root node has a valid prefix (`b`, `b_`, `bone`, `frame`, `bip01`)
 
