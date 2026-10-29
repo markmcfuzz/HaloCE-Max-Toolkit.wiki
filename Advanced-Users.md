@@ -24,8 +24,14 @@ This method uses **Git** and the **`beta` branch**, and is intended for users wh
 Choose a directory where you want to store the repository and run:
 
 ```bash
-git clone https://github.com/markmcfuzz/HaloCE-Max-Toolkit
+git clone --recursive https://github.com/markmcfuzz/HaloCE-Max-Toolkit
 ```
+
+> [!IMPORTANT]
+> Use `--recursive` so the [GlyphFX](GlyphFX-Shaders) shaders submodule is downloaded too. If you already cloned the repository without it, run:
+> ```bash
+> git submodule update --init --recursive
+> ```
 ---
 ## 2. Switch to the beta branch
 
@@ -67,6 +73,7 @@ To update the toolkit to the latest version from the `beta` branch, navigate to 
 
 ```bash
 git pull
+git submodule update --init --recursive
 ```
 Thanks to the symbolic link, the plugin will update automatically.
 Just stay tuned for the latest changes and updates as they are pushed to the `beta` branch, you will notice this when you see a new pre-release or commit in the repository.
