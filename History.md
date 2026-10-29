@@ -12,7 +12,7 @@ preventing the existence of a single “definitive” version.
 into the 3ds Max toolbar system, but I soon realized that this would only continue to perpetuate the use of outdated <br> 
 tools without offering anything truly compelling.
 >
-> With all of this in mind, I decided to **rewrite** a new set of tools that could do everything Bluestreak does — **but better**. <br>
+> With all of this in mind, I decided to **rewrite** a new set of tools that could do everything Bluestreak does - **but better**. <br>
 This time, with many improvements and new tools for importing additional tag types.
 >
 > I also designed a new workflow integrated directly into the 3ds Max menu and toolbar system, <br> 
