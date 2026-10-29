@@ -29,6 +29,8 @@ Supported data includes:
 **Geometry**
 * Vertex positions
 * Normals calculated from smoothing groups
+* **Explicit normals** (Edit Normals) when the mesh has no smoothing groups
+* Vertex welding: duplicated vertices are merged, so files are smaller (about 57% fewer vertices on the cyborg model)
 * Vertex weights
 * UV coordinates
 
@@ -72,7 +74,7 @@ Multiple validation errors can be reported simultaneously in the interface.
 Supported checks include:
 
 <details>
-<summary>Validation 1 — Multiple or Missing Root Nodes</summary>
+<summary>Validation 1 - Multiple or Missing Root Nodes</summary>
 
 <img width="501" height="276" src="https://github.com/user-attachments/assets/e0a6cd95-caad-444a-a111-870af8f174f8" />
 <img width="320" height="172" src="https://github.com/user-attachments/assets/e1de22f7-93c8-445d-99cb-e5b1b6962959" />
@@ -80,35 +82,35 @@ Supported checks include:
 </details>
 
 <details>
-<summary>Validation 2 — Geometry Linked to Markers</summary>
+<summary>Validation 2 - Geometry Linked to Markers</summary>
 
 <img width="439" height="198" src="https://github.com/user-attachments/assets/8aff2f53-0201-4d64-9d39-1f4cabbc66c4" />
 
 </details>
 
 <details>
-<summary>Validation 3 — Geometry Without Materials</summary>
+<summary>Validation 3 - Geometry Without Materials</summary>
 
 <img width="321" height="225" src="https://github.com/user-attachments/assets/409df4e1-4720-4a9b-86db-eb26dd0bd637" />
 
 </details>
 
 <details>
-<summary>Validation 4 — Invalid Material IDs</summary>
+<summary>Validation 4 - Invalid Material IDs</summary>
 
 <img width="405" height="198" src="https://github.com/user-attachments/assets/ce84759d-03b2-455e-9496-02afe22482de" />
 
 </details>
 
 <details>
-<summary>Validation 5 — Markers Linked to Nodes Without Geometry</summary>
+<summary>Validation 5 - Markers Linked to Nodes Without Geometry</summary>
 
 <img width="496" height="213" src="https://github.com/user-attachments/assets/7425c7bb-63d0-4f86-b775-9c5036208c13" />
 
 </details>
 
 <details>
-<summary>Validation 6 — Visible Geometry Linked to Invalid Nodes</summary>
+<summary>Validation 6 - Visible Geometry Linked to Invalid Nodes</summary>
 
 <img width="500" height="185" src="https://github.com/user-attachments/assets/d208d9e0-5517-4257-ae90-bcc74be896cd" />
 
@@ -123,9 +125,10 @@ The exporter works directly with several object types in 3ds Max.
 Supported objects:
 * **Editable Poly** (no conversion to Editable Mesh required)
 * **CAT objects**
-* **Helper-based markers**
+* **Biped objects**
+* **Helper-based markers** ([HCE Marker / HCE Physics](HCE-Marker-Helpers))
 
-Marker helpers based on spheres are also supported. But it will be deprecated in future updates.
+Markers based on spheres are also supported, but they will be deprecated in future updates. Convert them with the [Sphere To Helper Converter](Sphere-To-Helper-Converter).
 
 Collision and structure BSP exports avoid common **open-edge errors** by using `editable poly` objects.
 
@@ -207,4 +210,21 @@ Currently this includes:
 
 This allows the **JMS Importer** to reconstruct the original shading of the mesh when the file is re-imported into 3ds Max.
 
-➡ See [**Extended Metadata**](Extended-Metadata) for a full description of the metadata format.
+- Controlled by **Include Extended Metadata** in [Settings](Settings) (enabled by default).
+- Skipped automatically when the mesh has no smoothing groups (explicit normals).
+
+-> See [**Extended Metadata**](Extended-Metadata) for a full description of the metadata format.
+
+---
+
+## How to Use
+
+1. Make sure the scene has one root node with a valid prefix, and that every visible mesh has a material.
+2. Go to **Halo CE Toolkit -> Export -> Jointed Model Skeleton (JMS)**.
+3. Choose a save location and filename.
+4. If the validation finds problems, they are listed in a dialog. Fix them and export again.
+
+> [!TIP]
+> Run the [Bone Weight Limiter](Bone-Weight-Limiter) on skinned models before exporting, Halo CE supports 2 bones per vertex at most.
+
+<br>
