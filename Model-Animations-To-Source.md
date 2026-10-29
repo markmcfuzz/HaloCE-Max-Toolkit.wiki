@@ -1,8 +1,14 @@
-The **Model Animations to Source** tool allows you to extract animation data from Halo CE `.model_animations` tag files and convert them into source animation files (`.JMA`, `.JMO`, `.JMR`, `.JMM`, `.JMT`, `.JMZ`, `.JMW`).
+The **Model Animations Extractor** (Model Animations to Source) allows you to extract animation data from Halo CE `.model_animations` tag files and convert them into source animation files (`.JMA`, `.JMO`, `.JMR`, `.JMM`, `.JMT`, `.JMZ`, `.JMW`).
 
 This tool reads the binary tag data and reconstructs complete animation sequences with proper node hierarchy, keyframes, and root motion data.
 
 >_This tool extracts animations directly from compiled tag files, making it possible to recover source animation data for modding purposes without requiring the original Max scene files._
+
+<br>
+
+<p align="left">
+<img width="200" height="200" alt="ICON PLACEHOLDER - Model Animations Extractor" src="https://placehold.co/200x200/302d41/85d2ff?text=ANIM+EXTRACTOR+ICON" />
+</p>
 
 <br>
 
@@ -34,7 +40,8 @@ Automatically detects and exports the correct animation format based on the anim
 ### Accurate Frame Data
 
 - Reads rotation data as **normalized quaternions** (i, j, k, w).
-- Reads translation data in proper **Max units** (× 100 conversion).
+- Supports **compressed** animation data: compressed rotations are decompressed and the keyframes are interpolated to rebuild every frame.
+- Reads translation data in proper **Max units** (x 100 conversion).
 - Reads scale data as **uniform scale values**.
 - Preserves exact timing and frame rates.
 
@@ -42,9 +49,9 @@ Automatically detects and exports the correct animation format based on the anim
 
 Extracts and accumulates per-frame root motion deltas for base animations:
 
-- **Δx, Δy** — Horizontal translation deltas
-- **Δz** — Vertical translation delta
-- **Δyaw** — Rotation delta around vertical axis
+- **Δx, Δy** - Horizontal translation deltas
+- **Δz** - Vertical translation delta
+- **Δyaw** - Rotation delta around vertical axis
 
 Root motion is automatically applied to the root node (node 1) during extraction, creating seamless looping animations.
 
@@ -77,7 +84,7 @@ Overlay animations (`.JMO`) require special handling:
 
 ## How to Use
 
-1. Go to **Halo CE Toolkit → Extract → Model Animations**
+1. Go to **Halo CE Toolkit -> Tools -> HCE -> Model Animations Extractor**
 2. Select a `.model_animations` tag file from your tags directory
 3. Choose an output directory for the extracted animation files
 4. The tool will automatically:
@@ -93,29 +100,29 @@ Each exported animation file is a plain text JMA-format file with three sections
 
 ### Header
 ```
-16392           ← version
-30              ← frameCount (actual frames + 1)
-30              ← frame rate (fps)
-1               ← actor names index
-unnamedActor    ← actor name
-44              ← node count
-0               ← node list checksum
+16392           <- version
+30              <- frameCount (actual frames + 1)
+30              <- frame rate (fps)
+1               <- actor names index
+unnamedActor    <- actor name
+44              <- node count
+0               <- node list checksum
 ```
 
 ### Node List
 One entry per node with name and hierarchy information:
 ```
-frame bone24    ← node name
-2               ← first child node index (-1 = none)
--1              ← next sibling node index (-1 = none)
+frame bone24    <- node name
+2               <- first child node index (-1 = none)
+-1              <- next sibling node index (-1 = none)
 ```
 
 ### Keyframes
 One block of node data per frame, with three lines per node:
 ```
-x    y    z         ← translation (tab-separated, 6 decimal places)
-i    j    k    w    ← rotation quaternion (i,j,k,w order)
-s                   ← uniform scale
+x    y    z         <- translation (tab-separated, 6 decimal places)
+i    j    k    w    <- rotation quaternion (i,j,k,w order)
+s                   <- uniform scale
 ```
 
 <br>
@@ -128,36 +135,39 @@ The tool reads `.model_animations` files with this structure:
 
 ```
 [ 64-byte BLAM header ]
-[ Parsed tag block    ]  ← Tag metadata starts here
-[ Raw data section    ]  ← Sequential animation blobs
+[ Parsed tag block    ]  <- Tag metadata starts here
+[ Raw data section    ]  <- Sequential animation blobs
 ```
 
 Each animation has three contiguous data sections:
 
 ```
-[ frameInfo   ]  frameInfoSize bytes    ← Root motion deltas
-[ defaultData ]  defaultDataSize bytes  ← Static node values
-[ frameData   ]  frameDataSize bytes    ← Per-frame animated values
+[ frameInfo   ]  frameInfoSize bytes    <- Root motion deltas
+[ defaultData ]  defaultDataSize bytes  <- Static node values
+[ frameData   ]  frameDataSize bytes    <- Per-frame animated values
 ```
 
 ### Data Flow
 
 ```
 .model_animations (binary)
-        │
-        ├── Parse tag header & metadata
-        ├── Pre-compute blob offsets
-        │
-        └── For each animation:
-            ├── Read frame info (root motion)
-            ├── Read default data (static components)
-            ├── Read frame data (animated components)
-            ├── [For overlays] Compose with idle base
-            ├── Build keyframes with accumulated root motion
-            └── Write JMA text file
+        |
+        |-- Parse tag header & metadata
+        |-- Pre-compute blob offsets
+        |
+        +-- For each animation:
+            |-- Read frame info (root motion)
+            |-- Read default data (static components)
+            |-- Read frame data (animated components / decompress)
+            |-- [For overlays] Compose with idle base
+            |-- Build keyframes with accumulated root motion
+            +-- Write JMA text file
 ```
 
 <br>
+
+## Demo
+> **[VIDEO PLACEHOLDER]** Record a video showing the Model Animations Extractor in action.
 
 ---
 
