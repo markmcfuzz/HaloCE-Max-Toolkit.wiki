@@ -3,40 +3,63 @@
 ## Getting Started
 
 * [Home](Home)
+* [Settings](Settings)
 
 ---
 
-## Import Tools
+## Import
 
 * [GBXModel Importer](GBXModel-Importer)
 * [Model Collision Geometry Importer](Model-Collision-Geometry-Importer)
 * [Physics Importer](Physics-Importer)
 * [Camera Track Importer](Camera-Track-Importer)
+* [Structure BSP Importer](Structure-BSP-Importer)
 * [JMA Importer](JMA-Importer)
 * [JMS Importer](JMS-Importer)
 
 ---
 
-## Export Tools
+## Export
 
 * [JMS Exporter](JMS-Exporter)
 * [JMA Exporter](JMA-Exporter)
 * [Camera Track Exporter](Camera-Track-Exporter)
+* [Shaders Exporter](Shaders-Exporter)
 
 ---
 
-## Utility Tools
+## Tools
 
-* [JMS Format Converter](JMS-Format-Converter)
-* [Extract Model Animations](Model-Animations-To-Source)
-* [Sphere To Helper](Sphere-To-Helper-Converter)
+**HCE**
+* [Sphere To Helper Converter](Sphere-To-Helper-Converter)
+* [Model Animations Extractor](Model-Animations-To-Source)
+* [Node Renamer](Node-Renamer)
+* [Bone Weight Limiter](Bone-Weight-Limiter)
+* [Camera Track Builder](Camera-Track-Builder)
+* [Retargeting](Retargeting)
+
+**CER**
+* [Packed UV Fixer](Packed-UV-Fixer)
+
+---
+
+## Utilities
+
+* [Coplanar Checker](Coplanar-Checker)
+* [HCE Marker Helpers](HCE-Marker-Helpers)
 
 ---
 
 ## Technical Documentation
 
 * [Pipeline Overview](Pipeline-Overview)
+* [GlyphFX Shaders](GlyphFX-Shaders)
 * [Extended Metadata](Extended-Metadata)
+* [Known Issues](Known-Issues)
+* [Best Practices](Best-Practices)
+* [Logger System](Logger-System)
+* [Tag Definition System](Tag-Definition-System)
+* [Generic Parser](Generic-Parser)
 
 ---
 
