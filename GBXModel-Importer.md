@@ -41,7 +41,8 @@ This tool reconstructs geometry, bones, regions, materials, and textures to accu
 
 ### Bones and Markers
 * Rebuilds node hierarchy with proper parent-child relationships, positions and rotations.
-* Restores marker positions and rotations.
+* Restores marker positions and rotations as [HCE Marker](HCE-Marker-Helpers) helpers.
+* **Reuses the skeleton and markers** already in the scene. When you import several models that share the same skeleton (for example the LODs or the first person and third person models), a dialog asks if you want to reuse the existing bones and markers instead of creating duplicates.
 
 ### Objects and Regions
 
@@ -61,6 +62,22 @@ cyborg __base superhigh
 
 ### Materials
 * Generates a **Multi/Sub-Object material** with only required shaders.
+* With **Use GlyphFX Shaders** enabled in [Settings](Settings), each sub-material is a **DirectX Shader** with the matching [GlyphFX](GlyphFX-Shaders) effect, configured with the maps, colors, flags and functions of the shader tag. The model looks very close to the game directly in the viewport.
+* Supported shader types:
+  ```
+  shader_model
+  shader_model_extended
+  shader_environment
+  shader_transparent_chicago
+  shader_transparent_chicago_extended
+  shader_transparent_generic
+  shader_transparent_glass
+  shader_transparent_meter
+  shader_transparent_plasma
+  shader_transparent_water
+  ```
+* With GlyphFX disabled, a **Standard material** with the base map is created instead. Transparent shaders also get an opacity map.
+* The shaders can be exported back as tags with the [Shaders Exporter](Shaders-Exporter).
 
 ### Automatic texture assignment
 
@@ -81,11 +98,14 @@ Supported formats:
   <img alt="uvs_ar" src="https://github.com/user-attachments/assets/dc039967-61e6-4c60-8190-7bc8ac4b3c5f" />
 
 ### Additional Features
-- Asigns a different layer for each type objects in scene.
+- Assigns a different layer for each type objects in scene.
     - Geometry objects are placed in the ***Geometry Model*** layer.
     - Markers appear in the **Markers** layer.
     - Nodes/Bones appear in the **Nodes** layer.
 - Improved import speed.
+    - Enable **Skip Uncompressed Vertices** in [Settings](Settings) for even faster imports (up to 68% faster). Keep it disabled for MCC models that only have uncompressed vertices in some parts, like the cyborg `fp.gbxmodel`.
+- Supports **containers** in the node hierarchy to organize objects: create a helper with the `/` prefix (for example `/weapons`) and link objects to it.
+- Supports models from **Halo Custom Edition** and **MCC**.
 - Convert into **bones** the nodes with the prefix:
   - `b`
   - `b_`
@@ -96,9 +116,20 @@ Supported formats:
 
 <br>
 
+## Settings
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Skip Uncompressed Vertices** | Off | Skips the uncompressed vertex data when compressed vertices exist. |
+| **Use GlyphFX Shaders** | On | Builds GlyphFX DirectX materials from the shader tags. |
+
+See [Settings](Settings) for details.
+
+<br>
+
 ## How to Use
 
-1. Go to **Halo CE Toolkit → Import → GBXModel Tag**
+1. Go to **Halo CE Toolkit -> Import -> GBX-Model Tag**
 2. Select a `.gbxmodel` file
 3. The importer will automatically reconstruct the model inside the scene.
 
