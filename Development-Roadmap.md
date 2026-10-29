@@ -1,5 +1,20 @@
 This page outlines the current direction of the **Halo CE Max Toolkit**.
 
+For the full list of changes of each version, see the [**CHANGELOG**](https://github.com/markmcfuzz/HaloCE-Max-Toolkit/blob/main/CHANGELOG.md).
+
+---
+
+## Recently Completed
+
+- **Scenario Structure BSP** importer.
+- **GlyphFX** shaders: Halo CE shaders recreated as DirectX materials in 3ds Max, used by the GBXModel and Structure BSP importers.
+- **Shaders Exporter**: shader tags created from GlyphFX materials.
+- **Settings** window.
+- **Retargeting** tool to transfer animations between different skeletons.
+- **Camera Track Builder** to generate camera tracks from a spline.
+- **Node Renamer**, **Bone Weight Limiter** and **Packed UV Fixer** tools.
+- Support for **3ds Max 2027**.
+
 ---
 
 ## Current Focus
@@ -9,7 +24,7 @@ This page outlines the current direction of the **Halo CE Max Toolkit**.
         - Additional rig information
             - Helper animations
             - Controller animation data
-- Support for import `scenario_structure_bsp`
+- Finishing `shader_model_extended` in GlyphFX.
 - Include example models for scale reference that can be imported into 3ds Max with a new utility tool.
     - This would be a simple tool that imports a set of reference models with correct scaling, such as a player model, vehicle, and weapon.
 
@@ -17,24 +32,22 @@ This page outlines the current direction of the **Halo CE Max Toolkit**.
 
 ## Planned Features
 
-- **Create tags** directly from 3ds Max.
-    - Only tested with `.camera_track` tag so far, but the goal is to support more tag types in the future.
-        - Planned tags include objects like:
-            - `.biped`
-            - `.scenario`
-            - `.scenery`
-            - `.sky`
-            - `.device_machine`
-            - `.weapon`
-- **Halo CE shaders** conversion into 3ds Max materials.
-    - This would allow for more accurate previews of how models will look in-game when working in 3ds Max.
-    - Using OSL shaders might be a good option for this.
+- **Create more tags** directly from 3ds Max.
+    - Planned tags include objects like:
+        - `.biped`
+        - `.scenario`
+        - `.scenery`
+        - `.sky`
+        - `.device_machine`
+        - `.weapon`
+- **Scenario** importer.
 - **Lightmap generation**
     - Implementing a lightmap baking system within 3ds Max to generate lightmaps for static geometry.
     - This would allow for better lighting previews and more efficient workflows when working with static models.
+- More tools for other games in the **Tools** menu (the menu is already split by game: `HCE`, `CER`).
 
 ---
 
 ## Long-Term Goals
-- Support for other Halo games JMS formats, such as Halo 2 and Halo 3. 
+- Support for other Halo games JMS formats, such as Halo 2 and Halo 3.
 - Integrate QT interfaces for some tools.
