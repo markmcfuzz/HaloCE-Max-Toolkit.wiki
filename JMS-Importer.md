@@ -91,6 +91,13 @@ Model with **7215 triangles**
 | Halo CE Max Toolkit JMS Importer | ~1.8 seconds  |
 | JMS Importer by LaikaGlove       | ~8.63 seconds |
 
+Since version 6.0.0 the file is read with LuaJIT (see [Generic Parser](Generic-Parser#jms-and-jma-files)) and the scene is built with undo turned off. On a 33k-vertex JMS, the scene build went from **5.4 s** to **1.1 s**.
+
+> [!NOTE]
+> Because undo is turned off, the import can't be undone with **Ctrl+Z**. Save your scene before importing if you want to go back.
+
+A value that is not a number stops the import, and the error shows its line number in the file (for example `line 120: 'abc' is not a number`), so a broken JMS is easy to fix in a text editor.
+
 ---
 
 ## Compatibility
