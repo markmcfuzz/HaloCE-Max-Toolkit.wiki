@@ -1,6 +1,6 @@
 The **Camera Track Exporter** allows you to export camera paths from **3ds Max** directly into Halo CE `.camera_track` tag files.
 
-This tool converts the control point objects of the scene into camera track control points with position and orientation data. No source file or compiler is needed: the tag is written directly.
+This tool converts the control point objects of the scene into camera track control points with position and orientation data. No source file is needed: the tag is written directly with `invader-edit.exe`.
 
 >_Camera tracks define the path and orientation of the camera used by units, for example the third person camera of a vehicle. This exporter provides a direct pipeline from 3ds Max to create these camera paths for your Halo CE projects._
 
@@ -32,8 +32,19 @@ This tool converts the control point objects of the scene into camera track cont
 - Prevents invalid tag creation.
 
 ### Tag Generation
-- Creates `.camera_track` tag files with the toolkit's generic tag writer, based on the same [tag definitions](Tag-Definition-System) used by the importers.
+- Creates `.camera_track` tag files with `invader-edit.exe`, in a single call.
+- Positions and orientations are written with 9 decimals, so the 32-bit float values are kept exactly.
 - Ready to use in your unit tags.
+
+<br>
+
+## Requirements
+
+- `invader-edit.exe` from [Invader](https://github.com/SnowyMouse/invader). It is not shipped with the toolkit.
+- Set its path in [Settings](Settings) -> **External Tools**.
+
+> [!NOTE]
+> Before version 6.0.0 the tag was written by the toolkit's own MAXScript tag writer. It was removed together with the MAXScript tag parser (see [Generic Parser](Generic-Parser)).
 
 <br>
 
@@ -65,7 +76,7 @@ Then position and rotate each control point:
     - Gather all `control_point_*` objects from the scene.
     - Validate the data (maximum 16 points).
     - Convert positions and rotations to Halo format.
-    - Write the `.camera_track` tag file.
+    - Write the `.camera_track` tag file with `invader-edit.exe`.
 
 ### Notes
 
@@ -115,9 +126,16 @@ haloQuat = quat (-maxRot.x) (-maxRot.y) (-maxRot.z) maxRot.w
 - Rename them to exclude them from export, or
 - Split the path into multiple camera track files.
 
+### "invader-edit.exe is not set"
+
+**Cause:** The path to `invader-edit.exe` is missing in the settings.
+
+**Solution:**
+- Go to **Halo CE Toolkit -> Settings**, and in **External Tools** browse for `invader-edit.exe` with the `...` button.
+
 ### "Export Failed"
 
-**Cause:** Data validation failed or file write error.
+**Cause:** Data validation failed, or `invader-edit.exe` couldn't write the tag. The message shows the error returned by invader-edit.
 
 **Solution:**
 - Enable the [Logger](Logger-System) and check the MaxScript Listener for detailed error messages.
