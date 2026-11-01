@@ -182,6 +182,8 @@ The JMA Importer works with:
 > [!NOTE]
 > Only JMA version `16392` is supported. Files with another version are rejected and the error is printed in the MaxScript Listener.
 
+Since version 6.0.0, JMA-family files are read with LuaJIT (see [Generic Parser](Generic-Parser#jms-and-jma-files)). A value that is not a number stops the import, and the error shows its line number in the file.
+
 ---
 
 ## How to Use
@@ -189,7 +191,7 @@ The JMA Importer works with:
 ### Setup
 
 1. **Load the skeleton/rig** into your scene:
-   - Import the model/skeleton using the JMS Importer
+   - Import the model/skeleton using the JMS Importer or GBXModel Importer.
    - Or load an existing rigged character
    - Ensure node names match those in the JMA file
 
@@ -223,6 +225,7 @@ After import:
 **Cause:** File is corrupted, not a valid JMA file, or unsupported version.
 
 **Solution:**
+* Check the MaxScript Listener: the error shows the line number of the bad value, or the unsupported version
 * Verify the file is a valid JMA/animation file
 * Check file is not zero bytes or truncated
 * Try opening in a text editor to verify structure
