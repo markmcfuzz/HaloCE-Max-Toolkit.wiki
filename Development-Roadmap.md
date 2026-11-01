@@ -6,6 +6,8 @@ For the full list of changes of each version, see the [**CHANGELOG**](https://gi
 
 ## Recently Completed
 
+- **LuaJIT tag reading** (6.0.0): every tag importer, the shader reader and the Model Animations Extractor read tags with Lua, and JMS / JMA files are read and written with Lua. Imports and exports are much faster. See [Generic Parser](Generic-Parser).
+- **Xbox `.model` tags** in the GBXModel Importer, and new importer settings to choose what to import.
 - **Scenario Structure BSP** importer.
 - **GlyphFX** shaders: Halo CE shaders recreated as DirectX materials in 3ds Max, used by the GBXModel and Structure BSP importers.
 - **Shaders Exporter**: shader tags created from GlyphFX materials.
