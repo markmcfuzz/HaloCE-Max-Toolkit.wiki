@@ -1,4 +1,4 @@
-The **Model Animations Extractor** (Model Animations to Source) allows you to extract animation data from Halo CE `.model_animations` tag files and convert them into source animation files (`.JMA`, `.JMO`, `.JMR`, `.JMM`, `.JMT`, `.JMZ`, `.JMW`).
+The **Model Animations Extractor** allows you to extract animation data from Halo CE `.model_animations` tag files and convert them into source animation files (`.JMA`, `.JMO`, `.JMR`, `.JMM`, `.JMT`, `.JMZ`, `.JMW`).
 
 This tool reads the binary tag data and reconstructs complete animation sequences with proper node hierarchy, keyframes, and root motion data.
 
@@ -149,11 +149,13 @@ Each animation has three contiguous data sections:
 
 ### Data Flow
 
+Since version 6.0.0 the whole extraction runs in LuaJIT (`lua\importers\model_animations.lua`): the tag is read with the [Generic Parser](Generic-Parser), the JMA-family files are written by Lua, and 3ds Max only reads a short summary with the messages to log. The files are the same as the ones written by the previous MAXScript extractor.
+
 ```
 .model_animations (binary)
         |
-        |-- Parse tag header & metadata
-        |-- Pre-compute blob offsets
+        |-- Read the tag with the Generic Parser (LuaJIT)
+        |-- Get the offset and size of each data blob
         |
         +-- For each animation:
             |-- Read frame info (root motion)
