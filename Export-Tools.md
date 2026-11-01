@@ -30,7 +30,7 @@ Supports exporting animation transforms for nodes and can be used to generate an
 
 ### Camera Track Exporter
 
-Exports **camera track** tags directly from the control points of a 3ds Max scene.
+Exports **camera track** tags directly from the control points of a 3ds Max scene, using `invader-edit`.
 
 This allows camera paths created in 3ds Max to be converted into Halo-compatible camera track data.
 
