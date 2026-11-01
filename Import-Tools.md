@@ -10,7 +10,7 @@ Each importer is designed to accurately reconstruct Halo tag data inside 3ds Max
 
 ### GBXModel Importer
 
-Imports Halo CE `.gbxmodel` files including geometry, bones, regions, and materials (with [GlyphFX](GlyphFX-Shaders) shaders).
+Imports Halo CE `.gbxmodel` files (and Xbox `.model` files) including geometry, bones, regions, and materials (with [GlyphFX](GlyphFX-Shaders) shaders).
 
 -> [GBXModel Importer](GBXModel-Importer)
 
