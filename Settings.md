@@ -26,10 +26,17 @@ Go to **Halo CE Toolkit -> Settings**.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Skip Uncompressed Vertices** | Off | Skips the uncompressed vertex data on models that have both compressed and uncompressed vertices. Imports are faster and use less memory. |
+| **Nodes** | On | Creates the model nodes. If disabled, markers and skinning use a matching skeleton already in the scene. |
+| **Markers** | On | Imports the markers of every region permutation. |
+| **Geometry** | On | Imports the render geometry with its materials and skinning. |
+| **Reuse Existing Nodes** | On | Reuses a skeleton in the scene with the same node names and hierarchy as the model. Disabled when **Nodes** is off. |
+| **Reuse Existing Markers** | On | Reuses markers in the scene with the same name as the imported markers. Disabled when **Markers** is off. |
+| **Node Prefix** | Empty | Replaces the node prefix of the tag (text up to the first space or `_`), for example `bone` turns `b_gun` into `bone gun`. Empty keeps the tag names. |
 
-> [!WARNING]
-> Some MCC models only have uncompressed vertices in some parts (for example the cyborg `fp.gbxmodel`). Keep this option **disabled** to import them correctly.
+See [GBXModel Importer](GBXModel-Importer) for details.
+
+> [!NOTE]
+> The **Skip Uncompressed Vertices** option was removed in version 6.0.0. The importer now always uses the compressed vertices when a part has both, and imports parts that only have uncompressed vertices.
 
 ### Collision Importer
 
@@ -93,13 +100,13 @@ See [Structure BSP Importer](Structure-BSP-Importer) for details.
 |---------|---------|-------------|
 | **Show Completion Task Dialogs** | On | Shows a dialog when a task finishes. Errors and warnings are always shown. |
 
-When this option is disabled, the [JMS Importer](JMS-Importer) also reuses existing nodes and markers without asking (if **Reuse Existing Nodes / Markers** are enabled).
+When this option is disabled, the [JMS Importer](JMS-Importer) and the [GBXModel Importer](GBXModel-Importer) also reuse existing nodes and markers without asking (if **Reuse Existing Nodes / Markers** are enabled).
 
 ### External Tools
 
 | Setting | Description |
 |---------|-------------|
-| **invader-edit.exe** | Path to `invader-edit.exe`, used by the [Shaders Exporter](Shaders-Exporter). Invader is not shipped with the toolkit. Use the `...` button to browse for it. |
+| **invader-edit.exe** | Path to `invader-edit.exe`, used by the [Shaders Exporter](Shaders-Exporter) and the [Camera Track Exporter](Camera-Track-Exporter). Invader is not shipped with the toolkit. Use the `...` button to browse for it. |
 
 ### Developer
 
@@ -124,7 +131,7 @@ The file is created with default values the first time the toolkit is loaded. Yo
 
 | Section | Keys |
 |---------|------|
-| `[import_gbxmodel]` | `skip_uncompressed_vertices` |
+| `[import_gbxmodel]` | `import_nodes`, `import_markers`, `import_geometry`, `reuse_existing_nodes`, `reuse_existing_markers`, `node_prefix` |
 | `[import_collision]` | `import_pathfinding_spheres` |
 | `[import_jms]` | `reuse_existing_nodes`, `reuse_existing_markers` |
 | `[import_structure_bsp]` | `merge_all_clusters`, `import_single_sided_coll_mesh`, `import_sky_coll_mesh`, `import_special_coll_mesh`, `import_portals`, `import_fog_planes`, `import_weather_polyhedra`, `import_markers` |
@@ -135,7 +142,7 @@ The file is created with default values the first time the toolkit is loaded. Yo
 | `[feedback]` | `show_completion_dialogs` |
 | `[logger]` | `enable_logging`, `debug`, `info`, `warning`, `error`, `default`, `trace`, `enable_save_log_file`, `log_file` |
 
-Values use `1` for enabled and `0` for disabled.
+Values use `1` for enabled and `0` for disabled, except `node_prefix` and the paths, which are text.
 
 > [!TIP]
 > If something goes wrong with your settings, close 3ds Max, delete `config.ini` and open 3ds Max again. A new file with the default values will be created.
