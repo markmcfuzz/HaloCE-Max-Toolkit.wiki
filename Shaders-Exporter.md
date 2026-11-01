@@ -7,8 +7,9 @@ You set up the look of a model in the viewport with GlyphFX DirectX materials, a
 <br>
 
 <p align="left">
-<img width="200" height="200" alt="ICON PLACEHOLDER - Shaders Exporter" src="https://placehold.co/200x200/302d41/85d2ff?text=SHADERS+ICON" />
+<img width="200" height="200" alt="shader_file" src="https://github.com/user-attachments/assets/e4f74f26-469d-476b-80e1-8ba3bfe647d1" />
 </p>
+
 
 <br>
 
