@@ -6,7 +6,7 @@ This page lists the currently supported features of the **Halo CE Max Toolkit**.
 
 Feature | Status
 ------- | ------
-GBXModel | Full Support
+GBXModel | Full Support (also Xbox `.model` tags)
 Collision Geometry | Full Support
 Physics | Full Support
 Camera Track | Full Support
@@ -20,7 +20,7 @@ Scenario | Planned
 
 Feature | Status
 ------- | ------
-Camera Track | Full Support
+Camera Track | Full Support (requires `invader-edit`)
 Shaders | Full Support (requires `invader-edit`)
 Objects (`biped`, `scenery`, `weapon`, etc.) | Planned
 
