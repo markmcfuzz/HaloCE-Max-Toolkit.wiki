@@ -149,6 +149,16 @@ Example benchmarks:
 | Cyborg (all LODs)           | **1.1 s** vs **8.92 s** |
 | Large model (~60k polygons) | **15.8 s** vs **50 s**  |
 
+### LuaJIT Writer (6.0.0)
+
+Since version 6.0.0 the JMS vertices are built and the file is written with LuaJIT (see [Generic Parser](Generic-Parser#jms-and-jma-files)), and the scene is read with undo turned off. The files written are the same as before.
+
+Explicit normals are also read through the 3ds Max **.NET API**, which copies the normals of the whole mesh at once instead of one vertex at a time. Exporting with explicit normals is now much faster than before.
+
+| Model | Before | Now |
+|-------|--------|-----|
+| 33k-vertex JMS | 10.4 s | **1.9 s** |
+
 ### Processing Improvements
 
 * Improved memory management for large scenes
