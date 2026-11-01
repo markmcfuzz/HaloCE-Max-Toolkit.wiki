@@ -37,7 +37,7 @@ Some tools in the toolkit can generate Halo tags directly without requiring inte
 
 This is currently used for:
 
-- **Camera tracks**, written by the toolkit's own tag writer ([Camera Track Exporter](Camera-Track-Exporter)).
+- **Camera tracks**, written with `invader-edit` ([Camera Track Exporter](Camera-Track-Exporter)).
 - **Shader tags**, created from GlyphFX materials with `invader-edit` ([Shaders Exporter](Shaders-Exporter)).
 
 ```
@@ -81,7 +81,7 @@ During this process, the toolkit reconstructs scene information such as:
 
 This allows Halo assets to be inspected, edited, or converted within 3ds Max.
 
-Tag importers read the tag files with the [Generic Parser](Generic-Parser), and the shaders referenced by models and levels are rebuilt as [GlyphFX](GlyphFX-Shaders) materials.
+Tag importers read the tag files with the [Generic Parser](Generic-Parser), which runs in LuaJIT for speed. JMS and JMA files are also read and written with Lua. The shaders referenced by models and levels are rebuilt as [GlyphFX](GlyphFX-Shaders) materials.
 
 ---
 
@@ -133,7 +133,7 @@ Format | Import | Export | Notes
 ------ | ------ | ------ | ------
 JMS | Yes | Yes | Supports Extended Metadata
 JMA family (JMA, JMO, JMR, JMM, JMT, JMW, JMZ) | Yes | Yes | Can be retargeted and renamed in batch
-GBXModel Tag | Yes | No | Imported for scene reconstruction, with GlyphFX materials
+GBXModel Tag (and Xbox Model Tag) | Yes | No | Imported for scene reconstruction, with GlyphFX materials
 Model Collision Geometry Tag | Yes | No | Imported for scene reconstruction
 Physics Tag | Yes | No | Imported for scene reconstruction
 Scenario Structure BSP Tag | Yes | No | Imported for scene reconstruction, with GlyphFX materials
