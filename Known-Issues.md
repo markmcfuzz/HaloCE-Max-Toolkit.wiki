@@ -23,10 +23,10 @@ The importers look for textures in the `data` folder next to your `tags` folder,
 
 ## Importers
 
-### GBXModel Importer: some MCC models import with missing parts
-Some MCC models only have uncompressed vertices in some parts (for example the cyborg `fp.gbxmodel`).
+### GBXModel and JMS imports: no undo
+The GBXModel and JMS importers build the scene with undo turned off, because it makes them much faster. **Ctrl+Z** doesn't remove an import.
 
-**Workaround:** disable **Skip Uncompressed Vertices** in [Settings](Settings).
+**Workaround:** save the scene before importing.
 
 ### GBXModel Importer: smoothing groups
 Compiled models don't store smoothing groups. The importer uses the explicit normals of the tag instead, so the shading is correct, but the faces have no smoothing groups.
@@ -56,9 +56,6 @@ Regions by face selection only work on meshes linked to a **single node** and wi
 
 **Workaround:** use one object per region with **Named Selection Sets**.
 
-### JMS Exporter: explicit normals are slower
-Exporting with explicit normals (no smoothing groups) takes about two thirds more time than exporting with smoothing groups.
-
 ### JMS Exporter: mixing smoothing groups and explicit normals
 If one region uses both smoothing groups and explicit normals, the explicit normals are discarded on re-import. Use only one method per region.
 
@@ -71,8 +68,8 @@ JMA files don't support [Extended Metadata](Extended-Metadata) yet.
 ### Camera Track Exporter: maximum 16 control points
 A camera track supports up to 16 control points. If there are more `control_point_*` objects in the scene, only the first 16 are exported.
 
-### Shaders Exporter: invader-edit is required
-The [Shaders Exporter](Shaders-Exporter) needs `invader-edit.exe`, which is not shipped with the toolkit. Bitmap tags are not created, only their references.
+### Shaders and Camera Track Exporters: invader-edit is required
+The [Shaders Exporter](Shaders-Exporter) and the [Camera Track Exporter](Camera-Track-Exporter) need `invader-edit.exe`, which is not shipped with the toolkit. Set its path in [Settings](Settings) -> **External Tools**. The Shaders Exporter doesn't create bitmap tags, only their references.
 
 ---
 
