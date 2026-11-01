@@ -73,7 +73,8 @@ This page collects recommendations to get the best results with the **Halo CE Ma
 ## Performance
 
 - Keep **Enable Debug Logging** and **Save Log File** disabled for regular use. Enable them only to debug a problem.
-- Enable **Skip Uncompressed Vertices** for faster GBXModel imports, unless the model only has uncompressed vertices in some parts.
+- Save the scene before a GBXModel or JMS import: imports run with undo turned off for speed, so **Ctrl+Z** doesn't remove them.
+- Disable **Nodes** or **Markers** in the GBXModel importer settings when you only need the geometry of a model on a skeleton that is already in the scene.
 - Disable **Show Completion Task Dialogs** if you import or export many files in a row.
 
 ---
