@@ -1,4 +1,4 @@
-The **GBXModel Importer** allows you to import Halo CE `.gbxmodel` files directly into a **3ds Max scene**.
+The **GBXModel Importer** allows you to import Halo CE `.gbxmodel` files (PC) and `.model` files (Xbox) directly into a **3ds Max scene**.
 
 This tool reconstructs geometry, bones, regions, materials, and textures to accurately represent the original in-game model.
 
@@ -42,7 +42,9 @@ This tool reconstructs geometry, bones, regions, materials, and textures to accu
 ### Bones and Markers
 * Rebuilds node hierarchy with proper parent-child relationships, positions and rotations.
 * Restores marker positions and rotations as [HCE Marker](HCE-Marker-Helpers) helpers.
-* **Reuses the skeleton and markers** already in the scene. When you import several models that share the same skeleton (for example the LODs or the first person and third person models), a dialog asks if you want to reuse the existing bones and markers instead of creating duplicates.
+* **Reuses the skeleton and markers** already in the scene. When you import several models that share the same skeleton (for example the LODs or the first person and third person models), a dialog asks if you want to reuse the existing bones and markers instead of creating duplicates. If **Show Completion Task Dialogs** is disabled in [Settings](Settings), they are reused without asking.
+* Choose what to import: **Nodes**, **Markers** and **Geometry** can be turned on or off in [Settings](Settings). For example, import only the geometry of a model onto a skeleton that is already in the scene. With **Nodes** disabled, the markers and the skinning use the matching skeleton of the scene.
+* **Node Prefix** renames the nodes on import. It replaces the prefix of the tag (the text up to the first space or `_`), for example with `bone` the node `b_gun` becomes `bone gun`.
 
 ### Objects and Regions
 
@@ -102,10 +104,10 @@ Supported formats:
     - Geometry objects are placed in the ***Geometry Model*** layer.
     - Markers appear in the **Markers** layer.
     - Nodes/Bones appear in the **Nodes** layer.
-- Improved import speed.
-    - Enable **Skip Uncompressed Vertices** in [Settings](Settings) for even faster imports (up to 68% faster). Keep it disabled for MCC models that only have uncompressed vertices in some parts, like the cyborg `fp.gbxmodel`.
+- Fast import: since version 6.0.0 the tag is read with LuaJIT (see [Generic Parser](Generic-Parser)), and the scene is built with undo turned off.
+- Compressed vertices are used when a part has both compressed and uncompressed vertices. Parts that only have uncompressed vertices (like some parts of the MCC cyborg `fp.gbxmodel`) are imported too, with no setting needed.
 - Supports **containers** in the node hierarchy to organize objects: create a helper with the `/` prefix (for example `/weapons`) and link objects to it.
-- Supports models from **Halo Custom Edition** and **MCC**.
+- Supports models from **Halo Custom Edition**, **MCC** and **Xbox** (`.model` tags).
 - Convert into **bones** the nodes with the prefix:
   - `b`
   - `b_`
@@ -120,7 +122,12 @@ Supported formats:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Skip Uncompressed Vertices** | Off | Skips the uncompressed vertex data when compressed vertices exist. |
+| **Nodes** | On | Creates the model nodes. If disabled, markers and skinning use a matching skeleton already in the scene. |
+| **Markers** | On | Imports the markers of every region permutation. |
+| **Geometry** | On | Imports the render geometry with its materials and skinning. |
+| **Reuse Existing Nodes** | On | Reuses a skeleton in the scene with the same node names and hierarchy as the model. Only available when **Nodes** is enabled. |
+| **Reuse Existing Markers** | On | Reuses markers in the scene with the same name as the imported markers. Only available when **Markers** is enabled. |
+| **Node Prefix** | Empty | Replaces the node prefix of the tag (text up to the first space or `_`). Empty keeps the tag names. |
 | **Use GlyphFX Shaders** | On | Builds GlyphFX DirectX materials from the shader tags. |
 
 See [Settings](Settings) for details.
@@ -130,8 +137,11 @@ See [Settings](Settings) for details.
 ## How to Use
 
 1. Go to **Halo CE Toolkit -> Import -> GBX-Model Tag**
-2. Select a `.gbxmodel` file
+2. Select a `.gbxmodel` or `.model` file
 3. The importer will automatically reconstruct the model inside the scene.
+
+> [!NOTE]
+> The import can't be undone with **Ctrl+Z**. Save your scene before importing if you want to go back.
 
 <br>
 
